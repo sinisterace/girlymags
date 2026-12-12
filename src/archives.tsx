@@ -28,27 +28,69 @@ const pageUrl = (page: Selection, shelf = false) =>
   import.meta.env.DEV
     ? images[page.file]
     : '/api/page?id=' + encodeURIComponent(page.file) + '&view=' + (shelf ? 'cover' : 'read')
-const pool = new Map<string, HTMLImageElement>()
-function remember(src: string, img: HTMLImageElement) {
-  pool.delete(src)
-  pool.set(src, img)
-  if (pool.size > 10) pool.delete(pool.keys().next().value!)
+// The browser may decode the top rows of a truncated WebP without raising an error.
+async function completeImage(src: string, reload: boolean) {
+  const timer = new AbortController()
+  const timeout = setTimeout(() => timer.abort(), 15000)
+  try {
+    const res = await fetch(src, { signal: timer.signal, cache: reload ? 'reload' : 'default' })
+    if (!res.ok) throw Error('Scan unavailable')
+    const bytes = await res.arrayBuffer()
+    const header = new DataView(bytes)
+    if (
+      bytes.byteLength < 16 ||
+      header.getUint32(0) !== 0x52494646 ||
+      header.getUint32(8) !== 0x57454250 ||
+      header.getUint32(4, true) + 8 !== bytes.byteLength
+    )
+      throw Error('Incomplete scan')
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }))
+    const img = new Image()
+    img.src = url
+    try {
+      await img.decode()
+      return img
+    } catch (error) {
+      URL.revokeObjectURL(url)
+      throw error
+    }
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+type Entry = { image: Promise<HTMLImageElement>; users: number }
+const pool = new Map<string, Entry>()
+function trim() {
+  for (const [src, entry] of pool) {
+    if (pool.size <= 10) return
+    if (entry.users) continue
+    pool.delete(src)
+    entry.image.then(
+      (img) => URL.revokeObjectURL(img.src),
+      () => {},
+    )
+  }
+}
+function request(src: string, reload = false) {
+  const old = pool.get(src)
+  if (old) {
+    pool.delete(src)
+    pool.set(src, old)
+    return old
+  }
+  const entry = { image: completeImage(src, reload), users: 0 }
+  pool.set(src, entry)
+  entry.image.catch(() => {
+    if (pool.get(src) === entry) pool.delete(src)
+  })
+  return entry
 }
 export function warm(issue: Edition, start: number, count: number) {
+  if (import.meta.env.DEV) return
   const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-  for (const page of issue.pages.slice(start, start + (save ? Math.min(2, count) : count))) {
-    const src = pageUrl(page)
-    if (pool.has(src)) continue
-    const img = new Image()
-    img.fetchPriority = 'low'
-    img.referrerPolicy = 'no-referrer'
-    img.decoding = 'async'
-    img.src = src
-    remember(src, img)
-    img.decode?.().catch(() => {
-      if (pool.get(src) === img) pool.delete(src)
-    })
-  }
+  for (const page of issue.pages.slice(start, start + (save ? Math.min(2, count) : count)))
+    request(pageUrl(page))
+  trim()
 }
 
 function SpecialCover() {
@@ -173,9 +215,10 @@ export const Scan = memo(function Scan({
   const [ready, loaded] = useState(false)
   const holder = useRef<HTMLDivElement>(null)
   const [active, activate] = useState(!lazy)
-  const src = attempt === 1 ? images[item.file] : primary
+  const [src, setSrc] = useState('')
+  const fallbackTimer = useRef(0)
   useEffect(() => {
-    if (active || !lazy || !holder.current) return
+    if (!lazy || !holder.current) return
     if (!window.IntersectionObserver) {
       activate(true)
       return
@@ -184,19 +227,52 @@ export const Scan = memo(function Scan({
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           activate(true)
-          observer.disconnect()
+        } else if (!shelf) {
+          activate(false)
         }
       },
       { rootMargin: shelf ? '140px' : '550px' },
     )
     observer.observe(holder.current)
     return () => observer.disconnect()
-  }, [lazy, active, shelf])
+  }, [lazy, shelf])
+  const visible = active || !lazy
   useEffect(() => {
-    if (ready || (lazy && !active)) return
-    const timer = setTimeout(() => retry((a) => (a + 1) % 3), attempt === 0 ? 14000 : 9000)
-    return () => clearTimeout(timer)
-  }, [attempt, ready, active, lazy])
+    if (!visible) {
+      setSrc('')
+      loaded(false)
+      return
+    }
+    if (import.meta.env.DEV || attempt === 2) {
+      setSrc(images[item.file])
+      const timer = (fallbackTimer.current = window.setTimeout(() => retry(3), 15000))
+      return () => clearTimeout(timer)
+    }
+    if (attempt >= 3) {
+      setSrc('')
+      const timer = window.setTimeout(() => retry(1), 10000)
+      return () => clearTimeout(timer)
+    }
+    let alive = true
+    const entry = request(primary, attempt === 1)
+    entry.users++
+    entry.image.then(
+      (img) => {
+        if (alive) {
+          setSrc(img.src)
+          loaded(true)
+        }
+      },
+      () => {
+        if (alive) retry(attempt + 1)
+      },
+    )
+    return () => {
+      alive = false
+      entry.users--
+      trim()
+    }
+  }, [visible, primary, item.file, attempt])
   const join = issue.joins?.find((x) => x === index || x + 1 === index)
   const half = join !== undefined && join !== issue.poster
   const variant = half
@@ -215,9 +291,9 @@ export const Scan = memo(function Scan({
           {attempt ? 'Retrying…' : 'Loading…'}
         </div>
       )}
-      {(active || !lazy) && (
+      {src && (
         <img
-          key={attempt}
+          key={src}
           className="photo"
           referrerPolicy="no-referrer"
           src={src}
@@ -225,19 +301,13 @@ export const Scan = memo(function Scan({
           draggable={false}
           fetchPriority={lazy ? 'low' : shelf ? 'auto' : 'high'}
           decoding="async"
-          onLoad={async (e) => {
-            const img = e.currentTarget
-            try {
-              await img.decode()
-              if (!img.isConnected) return
-              if (!shelf) remember(primary, img)
-              loaded(true)
-            } catch {
-              if (img.isConnected && attempt < 2) retry(attempt + 1)
-            }
+          onLoad={() => {
+            clearTimeout(fallbackTimer.current)
+            loaded(true)
           }}
           onError={() => {
-            if (attempt < 2) retry(attempt + 1)
+            loaded(false)
+            retry(3)
           }}
         />
       )}
