@@ -1,0 +1,63 @@
+from playwright.sync_api import sync_playwright, expect
+import json, sys
+from pathlib import Path
+
+origin=sys.argv[1].rstrip('/')
+issues=json.loads(Path('src/catalogue.json').read_text())
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for mobile in (False,True):
+        page=browser.new_page(viewport={'width':390,'height':844} if mobile else {'width':1440,'height':900},has_touch=mobile,is_mobile=mobile)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(origin)
+        def button(name):
+            return page.get_by_role('button',name=name,exact=True)
+        def check(n):
+            expect(page.locator('.page-label span')).to_have_text(n)
+        expect(page.locator('.mag')).to_have_count(len(issues))
+        expect(page.locator('.display-shelf')).to_have_count((len(issues)+(1 if mobile else 4))//(2 if mobile else 5))
+        page.locator('.save').first.click()
+        page.reload()
+        button('Saved magazines').click()
+        expect(page.locator('.mag')).to_have_count(1)
+        page.locator('.save').first.click()
+        expect(page.locator('.empty')).to_be_visible()
+        button('Saved magazines').click()
+        page.locator('.poster-link').click()
+        check('18–19 / 20')
+        expect(page.locator('.stage .scan')).to_have_count(2)
+        button('Scroll pages').click()
+        expect(page.locator('.stream .scan')).to_have_count(20)
+        button('Flip pages').click()
+        check('18–19 / 20')
+        button('Next page').click()
+        check('20 / 20')
+        button('Put back in collection').click()
+        page.get_by_label('Search magazines').fill('1D')
+        page.locator('[data-issue=one-direction] .pick').click()
+        check('1 / 10')
+        button('Next page').click()
+        check('2–3 / 10')
+        expect(page.locator('.reader a')).to_have_count(0)
+        page.locator('.book .leaf').last.click()
+        button('Zoom in').click()
+        expect(page.locator('.magnification input')).to_have_attribute('aria-valuetext','360%' if mobile else '245%')
+        expect(page.locator('.edition small')).to_have_count(0)
+        expect(page.locator('.zoom')).to_be_visible()
+        page.keyboard.press('Escape')
+        for issue in issues:
+            page.goto(origin+'/?issue='+issue['id'])
+            n=len(issue['pages'])
+            check('1 / '+str(n))
+            button("Next page").click()
+            check(f'2–3 / {n}')
+            expect(page.locator('.stage .foundation .photo')).to_have_count(2)
+            button("Previous page").click()
+            check(f'1 / {n}')
+            page.keyboard.press('End')
+            check(f'{n} / {n}' if not n%2 else f'{n-1}–{n} / {n}')
+            expect(page.locator('.stage .scan').first).to_have_attribute('data-loaded','true')
+        assert not errors,errors
+        page.close()
+    browser.close()

@@ -1,0 +1,205 @@
+.scan {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #fffdf7;
+}
+.scan img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fffdf7;
+}
+.contents {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 15px 34px;
+}
+
+.contents section {
+  margin: auto;
+  background: #fffafd;
+  max-width: 544px;
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px #40052e45;
+}
+.contents h2 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  letter-spacing: -0.055em;
+}
+.contents section > div {
+  border-top: 1px solid #58213c16;
+}
+.contents button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 12px 6px;
+  gap: 16px;
+  font-weight: 700;
+}
+.contents strong {
+  color: #bf0050;
+  font-variant-numeric: tabular-nums;
+}
+.contents button[aria-current],
+.contents button:hover {
+  background: #ffe4f2;
+  border-radius: 10px;
+}
+.scan-note {
+  padding: 20% 10%;
+  font: 800 6cqw Figtree;
+}
+.panorama .photo {
+  width: 200%;
+  object-fit: fill;
+}
+.panorama.end .photo {
+  left: -100%;
+}
+.on-set,
+.story {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.feature {
+  background: #fffef9;
+}
+.feature .photo {
+  object-fit: cover;
+  top: 0;
+  height: 87%;
+  object-position: center 40%;
+}
+.f0 .photo {
+  height: 100%;
+  object-fit: fill;
+}
+.story {
+  color: #171322;
+  text-align: left;
+}
+.story strong {
+  position: absolute;
+  top: 3%;
+  left: 2%;
+  font: 400 6cqw/1 'Permanent Marker';
+  color: white;
+  background: #ea0065;
+  transform: rotate(-5deg);
+  padding: 1.6cqw 3cqw;
+  box-shadow: 1cqw 1cqw #fff121;
+}
+.story-copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.6cqw 4cqw 7cqw;
+  background: white;
+  border-top: 1.4cqw solid #00cfe5;
+}
+.story-copy b {
+  display: block;
+  font: 400 10cqw/1.13 Anton;
+  color: #f3006d;
+  letter-spacing: -0.02em;
+}
+.story-copy p {
+  font: 700 3.85cqw/1.08 Figtree;
+  margin: 1cqw 0;
+}
+.story span {
+  position: absolute;
+  top: 58%;
+  right: 3%;
+  background: #ffea12;
+  transform: rotate(4deg);
+  font: 400 4.1cqw/1.06 'Caveat Brush';
+  padding: 1.4cqw 2cqw;
+  max-width: 48%;
+}
+.story small {
+  position: absolute;
+  bottom: 1%;
+  left: 4%;
+  font: 900 2.8cqw Figtree;
+  letter-spacing: 0.07em;
+}
+.f3,
+.f5 {
+  background:
+    radial-gradient(#fffb 7%, transparent 8%) 0 0/3cqw 3cqw,
+    #fe61a0;
+}
+.f3 .photo,
+.f5 .photo {
+  height: 50%;
+  top: 9%;
+  object-fit: contain;
+  background: #171322;
+}
+.f3 .story-copy,
+.f5 .story-copy {
+  top: 59%;
+  padding-top: 4cqw;
+}
+.f3 .story-copy,
+.f9 .story-copy {
+  padding-right: 32%;
+}
+.story .snapshot {
+  width: 27%;
+  height: auto;
+  inset: auto 3% 8% auto;
+  border: 1.2cqw solid white;
+  transform: rotate(6deg);
+  box-shadow: 0 0.6cqw 2cqw #14021c66;
+}
+.f3 span,
+.f5 span {
+  top: 54%;
+}
+.f5 {
+  background-color: #19def9;
+}
+.f5 .story-copy b {
+  font: 400 16cqw/1 Yellowtail;
+}
+.f5 .story-copy p {
+  font-size: 4.45cqw;
+}
+.f6 .story-copy,
+.f8 .story-copy {
+  background: #fff580;
+  border-color: #ff0063;
+}
+.f6 strong,
+.f8 strong {
+  left: auto;
+  right: 3%;
+  transform: rotate(4deg);
+  background: #111;
+}
+.f6 span,
+.f8 span {
+  background: #00ebfc;
+  right: auto;
+  left: 3%;
+  transform: rotate(-5deg);
+}
+.f9 .story span {
+  top: 56%;
+}

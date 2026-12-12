@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Source Directory ♥ girlymags</title>
+<link rel="icon" href="heart.svg">
+<style>
+@font-face{font-family:ImpactBP;src:url(assets/anton-latin-400-normal-Byf51wtH.woff2)}
+@font-face{font-family:Marker;src:url(assets/caveat-brush-latin-400-normal-2w-6t9gW.woff2)}
+@font-face{font-family:Figtree;src:url(assets/figtree-latin-500-normal-BWnGEVsr.woff2);font-weight:500}
+@font-face{font-family:Figtree;src:url(assets/figtree-latin-800-normal-30yxI7TZ.woff2);font-weight:800}
+@font-face{font-family:ScriptBP;src:url(assets/yellowtail-latin-400-normal-BfFX3xIh.woff2)}
+*{box-sizing:border-box}
+:root{--ink:#361332;--hot:#da005e;--fuchsia:#fb1575;--paper:#fffdf3;--blue:#433296;--rule:#d7bac6}
+body{margin:0;color:var(--ink);background:#f9bad0 url(bed.webp) center/cover fixed;font:500 16px/1.38 Figtree,Arial,sans-serif}
+button,a,input,select,summary{font:inherit;color:inherit;touch-action:manipulation}
+button,select,summary{cursor:pointer}
+a{text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover,summary:hover{color:#bc0054}
+:focus-visible{outline:3px solid #2152dc;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1090px;width:93%;margin:0 auto 64px}
+.top,header,.line,.foot,.find,.result{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{min-height:74px;padding-inline:1%;font-size:15px;font-weight:800}
+.top a{text-decoration:none}
+.top .brand{font:30px ScriptBP,cursive;color:#741442;text-shadow:0 2px #fff}
+.csv{background:#fff04d;color:var(--ink);padding:9px 17px;box-shadow:3px 3px var(--ink);border:2px solid;transform:rotate(2deg)}
+.csv:hover{background:white;transform:rotate(-1deg)}
+.page{position:relative;display:grid;grid-template-columns:30% 1fr;align-items:stretch;background:var(--paper);border:1px solid #ab7c92;box-shadow:2px 3px #d7c5c0,3px 6px #fffdf4,4px 8px #cea7b6,6px 11px #fffaf2,10px 15px #ad2970,11px 20px 48px #53133166}
+aside{background:linear-gradient(90deg,#fff5,transparent 56%,#8f446816 98%,#68213b27),repeating-linear-gradient(0deg,#fadaeb 0 28px,#ecc9df 28px 29px);border-right:1px solid #a5738b;position:relative}
+aside:after{content:'';position:absolute;top:10px;right:-17px;bottom:10px;width:34px;background:linear-gradient(0deg,transparent 9px,#553649 9px,#736374 10px,#eee 12px,#fff 13px,#8e7d8a 15px,#392837 16px,transparent 17px) 50% 0/31px 31px repeat-y,radial-gradient(circle at 5px 18px,#5e3349 4px,#fff 5px,transparent 6px) 0 -5px/100% 31px repeat-y,radial-gradient(circle at 29px 18px,#5e3349 4px,#fff 5px,transparent 6px) 0 -5px/100% 31px repeat-y;filter:drop-shadow(0 2px 1px #62233344);pointer-events:none}
+.rail{position:sticky;top:0;padding:33px 12% 24px 10%;max-height:100vh;overflow:auto}
+.mini{font:800 11px Figtree,Arial;letter-spacing:2.1px;text-transform:uppercase;color:#8e2956}
+h1{font:clamp(57px,7vw,87px)/.99 ImpactBP,Impact,sans-serif;color:var(--fuchsia);text-transform:uppercase;-webkit-text-stroke:5px #fff;paint-order:stroke fill;letter-spacing:-1px;text-shadow:3px 4px white,5px 6px #83205e;transform:rotate(-6deg);margin:10px 0 24px}
+h1 span{color:var(--ink);font:normal .65em/1 Marker,cursive;text-shadow:none;vertical-align:top}
+.rail p{margin:12px 0 8px;font:24px/1.1 Marker,cursive;transform:rotate(-2deg)}
+nav{display:flex;flex-direction:column;gap:1px}
+nav button{display:flex;position:relative;align-items:center;justify-content:space-between;background:transparent;border:0;border-bottom:1px dashed #98577966;text-align:left;font:800 clamp(16px,1.8vw,20px)/1.15 Figtree,Arial,sans-serif;padding:9px 6px}
+nav button:hover{color:#b40154}
+nav button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:-4px 0 var(--ink),4px 0 var(--ink);transform:rotate(-1.6deg);border-color:transparent}
+nav small{font:800 12px Figtree,Arial}
+nav button[aria-pressed=true] small{color:#ffec50}
+main{min-width:0;padding:32px 6% 36px 7%;background:linear-gradient(90deg,#61294014,transparent 4%)}
+.find{gap:9px}.find input,select{background:transparent;border:none;border-bottom:2px solid var(--ink);min-width:0;padding:8px 3px;border-radius:0;font-size:16px}.find input{flex:1}.find input::placeholder{color:#725069}select{font-weight:800;max-width:41%}
+.result{margin-top:26px;padding-bottom:9px;border-bottom:4px solid var(--ink)}
+h2{font:clamp(39px,5.3vw,65px)/1.13 ImpactBP,Arial,sans-serif;letter-spacing:-1px;text-transform:uppercase;margin:0;overflow-wrap:anywhere}
+.count{font:23px/1 Marker,cursive;color:#a3004b;transform:rotate(-5deg);text-align:center;white-space:nowrap;background:#ffe64f;padding:3px 9px}
+.intro{font-size:14px;margin:8px 0 4px;color:#6a4563}
+article{padding:24px 0 23px;border-bottom:1px dashed #a67592}
+.line{justify-content:flex-start;gap:6px 10px;flex-wrap:wrap;font-size:14px;font-weight:800}
+.line b{text-transform:uppercase;background:var(--hot);padding:2px 6px;color:white;letter-spacing:.4px;font-size:13px}
+.line i{margin-left:auto;font:800 11px/1.2 Figtree,Arial;text-transform:uppercase;letter-spacing:1.2px;color:#734162}
+h3{font:400 clamp(27px,3.7vw,44px)/1.15 ImpactBP,Impact,sans-serif;margin:12px 0 8px;text-wrap:balance;color:#391632}
+h3 em{font:24px Marker,cursive;color:#ae0258}
+p{margin:6px 0 13px;text-wrap:pretty}
+.pick,.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.pick:empty{display:none}
+.pick a,.more a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;font-size:15px;line-height:1.2;padding:10px 0;font-weight:800;border-bottom:1px dotted var(--rule);color:var(--blue)}
+.pick a:hover,.more a:hover{color:var(--hot);background:#fff599}
+.pick span,.more span{font:16px Arial;margin-left:5px;color:#b80058}
+details.other summary{font-weight:800;padding:13px 0 0;font-size:15px}
+.other p{font-size:14px;color:#704457}
+.foot{margin-top:17px;justify-content:flex-start;font-size:13px;flex-wrap:wrap;gap:9px 14px;color:#774d65}
+.go{display:inline-block;font-weight:800;color:white;background:#4f2271;padding:9px 13px;text-decoration:none;font-size:14px;box-shadow:2px 2px #ff92bd}
+.go:hover{background:#a90a55;color:white}
+.go span{margin-left:8px}
+.notes{margin-left:auto}.notes summary{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.notes[open]{width:100%;margin-top:5px}
+.notes p{font-size:14px;margin-bottom:2px}
+footer{margin-top:26px;color:#654356;font-size:14px}
+footer summary{font-size:21px;font-family:Marker,cursive;color:var(--ink)}
+footer li{margin-bottom:8px}footer ul{padding-left:18px}
+footer a{font-weight:800}
+#empty{margin:28px 0;font-size:18px}#empty button{background:#ffe64f;border:1px solid;display:block;margin-top:15px;font-weight:800}
+@media(max-width:760px){
+body{background-image:url(bed-portrait.webp)}
+.wrap{width:94%}.top{min-height:61px}.top .brand{font-size:24px}.csv{font-size:13px;padding:7px 10px}
+.page{display:block}.rail{padding:16px 4.6% 18px;max-height:none;position:static}.rail p{display:none}
+aside{border-right:0;border-bottom:1px solid #a5738b}aside:after{display:none}
+h1{font-size:clamp(41px,10vw,60px);line-height:1.12;transform:rotate(-3deg);margin:1px 0 16px;-webkit-text-stroke:3px white;text-shadow:2px 2px white,3px 4px #822b63}
+h1 span{font-size:.65em}h1 br{display:none}
+nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px 6px}
+nav button{font-size:15px;padding:7px 6px;border:1px solid #aa6889;background:#fff8;min-height:35px}
+nav small{display:none}nav button[aria-pressed=true]{box-shadow:none}main{padding:15px 5% 28px}
+.line i{margin-left:0}.result{margin-top:19px}.find input{width:53%}.find select{max-width:38%;padding-right:0}
+.foot .notes{margin-left:0}.pick,.more{gap:0 14px}.pick a,.more a{font-size:14px;min-height:43px}.count{font-size:19px}
+}
+@media(max-width:365px){.top .brand{font-size:20px}.pick,.more{grid-template-columns:1fr}nav button{font-size:14px}}
+.foot .in-reader{background:#bf0054;box-shadow:2px 2px #faaf16}.foot .in-reader:hover{background:#85124b}
+.research{display:flex;gap:18px;align-items:center;margin-top:15px}.research img{display:block;width:clamp(86px,13vw,160px);box-shadow:2px 4px 8px #75214b44}.research p{line-height:1.35}.research h3{font-size:clamp(22px,2.7vw,36px)}@media(min-width:781px){.rail{max-height:92vh;overflow:auto;padding:0 10px 16px}}@media(max-width:510px){.research{display:block}.research img{float:left;margin:0 14px 7px 0}.research:after{display:block;content:"";clear:both}}</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="./" class="brand" aria-label="Back to girlymags">← girlymags</a><a class="csv" href="originals.csv" download="girlymags-sources.csv">Get the CSV ↓</a></div>
+<div class="page"><aside><div class="rail"><div class="mini">girlymags • No. 01</div>
+<h1>Source <span aria-hidden="true">♥</span><br> Guide</h1><p>Pick a magazine ↓</p>
+<nav aria-label="Magazine titles"><button type="button" data-mag="" aria-pressed="false">All titles<small>81</small></button><button type="button" data-mag="BOP" aria-pressed="false">BOP<small>05</small></button><button type="button" data-mag="CosmoGIRL!" aria-pressed="false">CosmoGIRL!<small>01</small></button><button type="button" data-mag="Dolly" aria-pressed="false">Dolly<small>02</small></button><button type="button" data-mag="Faces" aria-pressed="false">Faces<small>01</small></button><button type="button" data-mag="Hannah Montana" aria-pressed="false">Hannah Montana<small>01</small></button><button type="button" data-mag="J-14" aria-pressed="false">J-14<small>07</small></button><button type="button" data-mag="Life Story" aria-pressed="false">Life Story<small>01</small></button><button type="button" data-mag="M" aria-pressed="false">M<small>04</small></button><button type="button" data-mag="Popstar!" aria-pressed="false">Popstar!<small>05</small></button><button type="button" data-mag="Seventeen" aria-pressed="false">Seventeen<small>08</small></button><button type="button" data-mag="Sugar" aria-pressed="false">Sugar<small>01</small></button><button type="button" data-mag="Teen Dream" aria-pressed="false">Teen Dream<small>01</small></button><button type="button" data-mag="Teen Now" aria-pressed="false">Teen Now<small>01</small></button><button type="button" data-mag="Teen People" aria-pressed="false">Teen People<small>04</small></button><button type="button" data-mag="Teen Vogue" aria-pressed="false">Teen Vogue<small>22</small></button><button type="button" data-mag="Tiger Beat" aria-pressed="false">Tiger Beat<small>06</small></button><button type="button" data-mag="Top of the Pops" aria-pressed="false">Top of the Pops<small>02</small></button><button type="button" data-mag="Twist" aria-pressed="false">Twist<small>06</small></button><button type="button" data-mag="YM" aria-pressed="false">YM<small>03</small></button></nav>
+</div></aside>
+<main id="guide">
+<div class="find"><input type="search" placeholder="Search all titles" aria-label="Search across all magazines" id="search">
+<select id="type" aria-label="Filter material"><option value="">All material</option><option value="Issue scan|Scan set">Scan sets</option><option value="Clipping|Fan scans">Clippings</option><option value="Collector photos|Cover">Covers and shop photos</option><option value="Publisher">Web extras</option></select></div>
+<div class="result" aria-live="polite"><h2>Tiger Beat</h2><span class="count">3 entries</span></div>
+<p class="intro">Links open the original host in a new tab. Scan counts include ads and inserts. Some pages may be missing.</p>
+<noscript>Use the CSV above for all titles. Enable JavaScript to switch titles here.</noscript>
+<div id="empty" hidden>No matches here. Try a year, a star or a magazine name.<button>Show all titles</button></div>
+<div id="entries"><article id="BP54" data-mag="Teen Vogue" data-kind="Scan set" data-people="One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Teen Vogue</b><span>Sep 2013</span><i>Scan set</i></div><div class="research"><a href="./?issue=teen-vogue-sep13"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/c5ae0f71d0b94ce2194833bf390817fd/9d1a11aceb641d73-bd/s1280x1920/5035b46589267335c6c2f1fe7e28b6d566a62c12.jpg"></a><div><h3>One Direction</h3><p>The One Direction cover story and shoot. The other material in the source post is a promotional banner, not a magazine page.</p><p>Excerpt · 13 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=teen-vogue-sep13">Read selected pages</a><a href="https://www.tumblr.com/cliperry/779668335155642368/x-live-while-were-young-screaming-fans" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP55" data-mag="M" data-kind="Scan set" data-people="Justin Bieber + Disney stars Internet Archive JB"><div class="line"><b>M</b><span>May 2010</span><i>Scan set</i></div><div class="research"><a href="./?issue=m-may10"><img referrerpolicy="no-referrer" loading="lazy" alt="Justin Bieber + Disney stars" src="https://archive.org/download/mmagazne/m%20magazine%20may%202010/Scan_20200815%20%283%29.jpg"></a><div><h3>Justin Bieber + Disney stars</h3><p>All 65 original fan scans, including three wide images. No front cover was supplied. The collection opens with the Justin Bieber pinup.</p><p>Selected scans · 68 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=m-may10">Read selected pages</a><a href="https://archive.org/download/mmagazne/m%20magazine%20may%202010/Scan_20200815%20%283%29.jpg" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Internet Archive</span></div></article>
+<article id="BP56" data-mag="Hannah Montana" data-kind="Scan set" data-people="Miley Cyrus Parasubircosasgrande · Internet Archive Disney Hannah Montana Miley Stewart Miley Cyrus"><div class="line"><b>Hannah Montana</b><span>Issue 1</span><i>Scan set</i></div><div class="research"><a href="./?issue=hannah-secret"><img referrerpolicy="no-referrer" loading="lazy" alt="Miley Cyrus" src="https://archive.org/download/hannahmontanamag/page/n0_w1550.jpg"></a><div><h3>Miley Cyrus</h3><p>All nonblank scans of issue 1. The blank inside cover is omitted. The butterfly stencil faces the welcome page to keep the original poster pairs together.</p><p>All nonblank scans · 37 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=hannah-secret">Read selected pages</a><a href="https://archive.org/details/hannahmontanamag/page/n0/mode/1up" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Parasubircosasgrande · Internet Archive</span></div></article>
+<article id="BP57" data-mag="Teen Now" data-kind="Scan set" data-people="Harry Styles + One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Teen Now</b><span>Dec 2012</span><i>Scan set</i></div><div class="research"><a href="./?issue=teen-now-dec12"><img referrerpolicy="no-referrer" loading="lazy" alt="Harry Styles + One Direction" src="https://64.media.tumblr.com/a571c686a6d58a20bbaf669702f35bac/17473eeb0ff3a532-05/s1280x1920/a84f63639922539866c16889dd892524cfec200a.jpg"></a><div><h3>Harry Styles + One Direction</h3><p>The five verified scans include the Harry pinup, group poster, interview and Twitter special. The front cover and remaining features are missing.</p><p>Excerpt · 5 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=teen-now-dec12">Read selected pages</a><a href="https://www.tumblr.com/cliperry/778671770330906624/one-direction-harry" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP58" data-mag="J-14" data-kind="Scan set" data-people="Zac Efron + Miley Cyrus @fantastickkay · Tumblr "><div class="line"><b>J-14</b><span>Feb 2008</span><i>Scan set</i></div><div class="research"><a href="./?issue=j14-feb08"><img referrerpolicy="no-referrer" loading="lazy" alt="Zac Efron + Miley Cyrus" src="https://64.media.tumblr.com/44f27dc8d1fb5e4c5c9a3ccb5fdeaecb/f67d65b8a11298d6-8e/s2048x3072/19863d70f4ebf71cc235203c0858ae5272d0a5da.pnj"></a><div><h3>Zac Efron + Miley Cyrus</h3><p>Valentine’s Day with J-14. Celebrity crushes, letters, the beauty pages, posters, a movie guide and the hot list.</p><p>Selected scans · 53 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=j14-feb08">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/823410676584284160/from-j-14-february-2008" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP59" data-mag="Popstar!" data-kind="Scan set" data-people="Ariana Grande + 5SOS Internet Archive 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik 5 Seconds of Summer"><div class="line"><b>Popstar!</b><span>Jan 2015</span><i>Scan set</i></div><div class="research"><a href="./?issue=popstar-jan15"><img referrerpolicy="no-referrer" loading="lazy" alt="Ariana Grande + 5SOS" src="https://archive.org/download/Popstar_January_2015_USA/page/n0_w1550.jpg"></a><div><h3>Ariana Grande + 5SOS</h3><p>The full January scan includes the 5SOS interviews, One Direction and Taylor Swift posters, quizzes and the awards ballot.</p><p>Complete scan · 76 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=popstar-jan15">Read selected pages</a><a href="https://archive.org/details/Popstar_January_2015_USA/page/n0/mode/1up" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Internet Archive</span></div></article>
+<article id="BP60" data-mag="M" data-kind="Scan set" data-people="Selena Gomez + Jonas Brothers @fantastickkay · Tumblr "><div class="line"><b>M</b><span>May 2008</span><i>Scan set</i></div><div class="research"><a href="./?issue=m-may08"><img referrerpolicy="no-referrer" loading="lazy" alt="Selena Gomez + Jonas Brothers" src="https://64.media.tumblr.com/ff7c62c3974f40598a2c9e8f7ea7d8ef/ff80cfe707b42d87-c1/s2048x3072/15a2a1d2a2d36c8e6b33a94a8b9c4ecdbf73bf48.pnj"></a><div><h3>Selena Gomez + Jonas Brothers</h3><p>The Camp Rock preview, style spreads, quizzes, posters, advertisements and comics.</p><p>Selected scans · 57 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=m-may08">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/826958746959888384/from-m-may-2008" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP61" data-mag="Top of the Pops" data-kind="Scan set" data-people="One Direction + The Wanted Internet Archive 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Top of the Pops</b><span>Sep 2011</span><i>Scan set</i></div><div class="research"><a href="./?issue=totp-sep11"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction + The Wanted" src="https://archive.org/download/top-of-the-pops-september-2011/page/n0_w1550.jpg"></a><div><h3>One Direction + The Wanted</h3><p>All 68 source images in sequence, including the One Direction school stories, beauty, shopping and quizzes. Two foldout scans open across facing pages.</p><p>Complete scan · 70 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=totp-sep11">Read selected pages</a><a href="https://archive.org/details/top-of-the-pops-september-2011/page/n0/mode/1up" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Internet Archive</span></div></article>
+<article id="BP62" data-mag="Dolly" data-kind="Scan set" data-people="Hilary Duff @nostalgiainpages · Tumblr "><div class="line"><b>Dolly</b><span>Apr 2008</span><i>Scan set</i></div><div class="research"><a href="./?issue=dolly-apr08"><img referrerpolicy="no-referrer" loading="lazy" alt="Hilary Duff" src="https://64.media.tumblr.com/a4dcacc430ea5790164de267fb5c35a0/d39dcfd23e14dc6f-4a/s2048x3072/3f321bac89d64921b9c45e976008ae95b89a55cd.jpg"></a><div><h3>Hilary Duff</h3><p>The Hilary Duff cover, Gossip Girl, film pages, style and quizzes. A repeated cover and a cut-off column were left out.</p><p>Excerpt · 13 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=dolly-apr08">Read selected pages</a><a href="https://www.tumblr.com/nostalgiainpages/825826245035114496/dolly-mag-april-2008" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@nostalgiainpages · Tumblr</span></div></article>
+<article id="BP63" data-mag="Popstar!" data-kind="Scan set" data-people="Justin Bieber + Selena Gomez Internet Archive JB"><div class="line"><b>Popstar!</b><span>Oct 2015</span><i>Scan set</i></div><div class="research"><a href="./?issue=popstar-oct15"><img referrerpolicy="no-referrer" loading="lazy" alt="Justin Bieber + Selena Gomez" src="https://archive.org/download/Popstar_October_2015_USA/page/n0_w1550.jpg"></a><div><h3>Justin Bieber + Selena Gomez</h3><p>The full October scan with Selena, Sabrina, the Descendants foldout, fashion pages, posters and quizzes.</p><p>Complete scan · 76 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=popstar-oct15">Read selected pages</a><a href="https://archive.org/details/Popstar_October_2015_USA/page/n0/mode/1up" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Internet Archive</span></div></article>
+<article id="BP64" data-mag="Life Story" data-kind="Scan set" data-people="Jonas Brothers + Demi Lovato @fantastickkay · Tumblr "><div class="line"><b>Life Story</b><span>Oct 2008</span><i>Scan set</i></div><div class="research"><a href="./?issue=life-story-jonas"><img referrerpolicy="no-referrer" loading="lazy" alt="Jonas Brothers + Demi Lovato" src="https://64.media.tumblr.com/added7328a85f393864fd6748f8a3e3f/e604e144c4ef8b86-be/s2048x3072/cc87dafa4df3395829988a2682e16f3a637a8080.pnj"></a><div><h3>Jonas Brothers + Demi Lovato</h3><p>The Jonas Brothers portrait gallery, profiles of each brother, the road diary, tour stops, Camp Rock and Demi Lovato.</p><p>Selected scans · 86 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=life-story-jonas">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/828393587561644032/from-life-story-october-2008" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP65" data-mag="Seventeen" data-kind="Scan set" data-people="One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik 2014"><div class="line"><b>Seventeen</b><span>Dec 2013 / Jan 2014</span><i>Scan set</i></div><div class="research"><a href="./?issue=seventeen-party"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/fca68787b384a827349dd7a39d6c9586/2d7d0272b6f4c871-5c/s1280x1920/30b50d18cd48f5d917db8af83ac670e89eb18e43.jpg"></a><div><h3>One Direction</h3><p>The holiday issue. Two covers, the One Direction feature and behind-the-scenes photos. These ten scans are an excerpt.</p><p>Excerpt · 10 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=seventeen-party">Read selected pages</a><a href="https://www.tumblr.com/cliperry/780121335582064640/1-d-its-about-to-get-personal" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP66" data-mag="Popstar!" data-kind="Scan set" data-people="Sabrina Carpenter + 5SOS Internet Archive "><div class="line"><b>Popstar!</b><span>Apr 2015</span><i>Scan set</i></div><div class="research"><a href="./?issue=popstar-apr15"><img referrerpolicy="no-referrer" loading="lazy" alt="Sabrina Carpenter + 5SOS" src="https://archive.org/download/Popstar_April_2015_UK/page/n0_w1550.jpg"></a><div><h3>Sabrina Carpenter + 5SOS</h3><p>The UK April scan includes the Girl Meets World mini-mag, fashion pages, quizzes and the poster section.</p><p>Complete scan · 88 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=popstar-apr15">Read selected pages</a><a href="https://archive.org/details/Popstar_April_2015_UK/page/n0/mode/1up" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Internet Archive</span></div></article>
+<article id="BP67" data-mag="Top of the Pops" data-kind="Scan set" data-people="One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Top of the Pops</b><span>2011 special</span><i>Scan set</i></div><div class="research"><a href="./?issue=top-of-the-pops-special"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/8fb9845a727094903fceb4da571997bc/64c2186ad42fe480-ff/s1280x1920/f85cbeb123c6e45b7ba4092f0a58fca9edd1a838.pnj"></a><div><h3>One Direction</h3><p>The 2011 One Direction special. The verified scans include five wide spreads, the Harry interview and a portrait.</p><p>Excerpt · 14 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=top-of-the-pops-special">Read selected pages</a><a href="https://www.tumblr.com/cliperry/777222202165739520/louis-top-5-favourite-artists" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP68" data-mag="M" data-kind="Scan set" data-people="Miley Cyrus + Selena Gomez @fantastickkay · Tumblr "><div class="line"><b>M</b><span>Mar 2008</span><i>Scan set</i></div><div class="research"><a href="./?issue=m-mar08"><img referrerpolicy="no-referrer" loading="lazy" alt="Miley Cyrus + Selena Gomez" src="https://64.media.tumblr.com/08d3f90fdb74aaef0ca3e13b59aba785/3e52eaf7ae21433d-06/s2048x3072/8f4e946c24600fafcd19ca11d708d839f18a88a5.pnj"></a><div><h3>Miley Cyrus + Selena Gomez</h3><p>Disney friendships, High School Musical 3, the red carpet, style advice and comics.</p><p>Selected scans · 25 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=m-mar08">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/825041323661885440/from-m-march-2008" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP69" data-mag="Teen People" data-kind="Scan set" data-people="Bow Wow + Hilary Duff @fantastickkay · Tumblr "><div class="line"><b>Teen People</b><span>Oct 2003</span><i>Scan set</i></div><div class="research"><a href="./?issue=teen-people-oct03"><img referrerpolicy="no-referrer" loading="lazy" alt="Bow Wow + Hilary Duff" src="https://64.media.tumblr.com/fb98f8eebe8cd7a694ea25710325fa68/790f7db28f92b47e-40/s2048x3072/24483c9599ed192d72bd255e9f54761fcc2e2cce.pnj"></a><div><h3>Bow Wow + Hilary Duff</h3><p>The Horoscope Issue. Teen Titans, fashion editorials, the zodiac special, music, movies and period ads.</p><p>Selected scans · 57 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=teen-people-oct03">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/822217537056079872/from-teen-people-october-2003" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP70" data-mag="Sugar" data-kind="Scan set" data-people="One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Sugar</b><span>Apr 2011</span><i>Scan set</i></div><div class="research"><a href="./?issue=sugar-apr11"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/ba7047f617a310f61b8ebfb0ae6d31cb/3d57589611ffd2cb-5d/s1280x1920/f6ce650b2e56d81c0dc08c3305621cfc116356ff.jpg"></a><div><h3>One Direction</h3><p>Only the April cover, the two-page Day One Direction opener, Harry’s profile and his portrait could be verified. The other members’ profiles are missing.</p><p>Excerpt · 5 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=sugar-apr11">Read selected pages</a><a href="https://www.tumblr.com/cliperry/776955459554934784/one-direction-shoot-in-numbers" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP71" data-mag="Faces" data-kind="Scan set" data-people="Lady Gaga @fantastickkay · Tumblr "><div class="line"><b>Faces</b><span>Oct 2010</span><i>Scan set</i></div><div class="research"><a href="./?issue=faces-oct10"><img referrerpolicy="no-referrer" loading="lazy" alt="Lady Gaga" src="https://64.media.tumblr.com/c39a9867c10d7009a354c8d8bd8b6490/38832cc59cd92218-2d/s2048x3072/21128da49d9cd5592b6f0912136b58c61debe6f4.pnj"></a><div><h3>Lady Gaga</h3><p>The Lady Gaga &amp; Friends special with the photo gallery, pop influences, stage looks, collaborators and interviews.</p><p>Selected scans · 62 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=faces-oct10">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/832836540600336384/from-faces-presents-lady-gaga-friends-october" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP72" data-mag="Popstar!" data-kind="Scan set" data-people="Teen Beach 2 Internet Archive "><div class="line"><b>Popstar!</b><span>Aug 2015</span><i>Scan set</i></div><div class="research"><a href="./?issue=popstar-aug15"><img referrerpolicy="no-referrer" loading="lazy" alt="Teen Beach 2" src="https://archive.org/download/Popstar_August_2015_USA/page/n0_w1550.jpg"></a><div><h3>Teen Beach 2</h3><p>The Teen Beach 2 blowout, cast posters, games, gossip, fan letters and the back cover.</p><p>Complete scan · 76 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=popstar-aug15">Read selected pages</a><a href="https://archive.org/details/Popstar_August_2015_USA/page/n0/mode/1up" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>Internet Archive</span></div></article>
+<article id="BP73" data-mag="Teen Vogue" data-kind="Scan set" data-people="One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Teen Vogue</b><span>Dec 2012 / Jan 2013</span><i>Scan set</i></div><div class="research"><a href="./?issue=teen-vogue-holiday"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/54b7641819153bcd9855b2221677dcc1/48f8abfac09b7379-06/s2048x3072/bbeb2914d834f15895f3563c43485621defb57e1.jpg"></a><div><h3>One Direction</h3><p>The Harry cover and Party of Five feature, including three wide photo spreads.</p><p>Excerpt · 10 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=teen-vogue-holiday">Read selected pages</a><a href="https://www.tumblr.com/cliperry/778857995816845312/party-of-five" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP74" data-mag="BOP" data-kind="Scan set" data-people="Britney Spears + Backstreet Boys @fantastickkay · Tumblr "><div class="line"><b>BOP</b><span>Dec 1999</span><i>Scan set</i></div><div class="research"><a href="./?issue=bop-dec99"><img referrerpolicy="no-referrer" loading="lazy" alt="Britney Spears + Backstreet Boys" src="https://64.media.tumblr.com/e21674a6b90447dd077d1939197e245a/62e89a1b3739a03a-63/s2048x3072/7e068b1c3d412d6b33b288711bbeec6f5da42c8b.pnj"></a><div><h3>Britney Spears + Backstreet Boys</h3><p>Britney, NSYNC, the Backstreet Boys, pinups, the holiday guide and Hollywood news.</p><p>Selected scans · 48 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=bop-dec99">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/752367239381008384/from-bop-december-1999" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP75" data-mag="Dolly" data-kind="Scan set" data-people="Harry Styles + One Direction @cliperry · Tumblr 1D Harry Styles Louis Tomlinson Niall Horan Liam Payne Zayn Malik"><div class="line"><b>Dolly</b><span>Jan 2015</span><i>Scan set</i></div><div class="research"><a href="./?issue=dolly-jan15"><img referrerpolicy="no-referrer" loading="lazy" alt="Harry Styles + One Direction" src="https://64.media.tumblr.com/0c726aefc899aaa9142f516824ae90c4/5c9ee1e2c1dc64d4-73/s1280x1920/0690726a889696a7ce9e2df1bf2fa73fb773560b.jpg"></a><div><h3>Harry Styles + One Direction</h3><p>Harry’s collector cover and the Who We Are extract. Seven scans are available.</p><p>Excerpt · 7 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=dolly-jan15">Read selected pages</a><a href="https://www.tumblr.com/cliperry/780488748667420672/who-we-are-in-this-special-extract-from-their" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@cliperry · Tumblr</span></div></article>
+<article id="BP76" data-mag="Tiger Beat" data-kind="Scan set" data-people="NSYNC + Britney Spears @fantastickkay · Tumblr "><div class="line"><b>Tiger Beat</b><span>Nov 2001</span><i>Scan set</i></div><div class="research"><a href="./?issue=tiger-beat-nov01"><img referrerpolicy="no-referrer" loading="lazy" alt="NSYNC + Britney Spears" src="https://64.media.tumblr.com/69f178483fdb1aa64b8a02ef3b6f7b11/bf6cfa52b23054f1-c8/s2048x3072/87359325d9c35097871d723cdf43f2bb9ec22a5d.pnj"></a><div><h3>NSYNC + Britney Spears</h3><p>NSYNC, Britney, the Backstreet Boys, holiday features, fashion and tear-out posters.</p><p>Selected scans · 46 reader pages</p></div></div><div class="foot"><a class="go in-reader" href="./?issue=tiger-beat-nov01">Read selected pages</a><a href="https://www.tumblr.com/fantastickkay/813173075063472128/from-tiger-beat-november-2001" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@fantastickkay · Tumblr</span></div></article>
+<article id="BP77" data-mag="Popstar!" data-kind="Cover" data-people="One Direction @hotpinkvintage · Tumblr 1D"><div class="line"><b>Popstar!</b><span>Aug 2012</span><i>Cover</i></div><div class="research"><a href="https://64.media.tumblr.com/73bba0ac433d047d9902986ab069e363/20dab0c0ffe85b18-3c/s1280x1920/7f7730f1d761ce1b8ea30641308a09824aca210a.jpg"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/73bba0ac433d047d9902986ab069e363/20dab0c0ffe85b18-3c/s1280x1920/7f7730f1d761ce1b8ea30641308a09824aca210a.jpg"></a><div><h3>One Direction</h3><p>The One Direction special with the Harry hotline and Justin Bieber’s new album.</p><p>The cover alone is available here.</p></div></div><div class="foot"><a class="go in-reader" href="https://64.media.tumblr.com/73bba0ac433d047d9902986ab069e363/20dab0c0ffe85b18-3c/s1280x1920/7f7730f1d761ce1b8ea30641308a09824aca210a.jpg">View cover</a><a href="https://www.tumblr.com/hotpinkvintage/821510430647255040/old-magazines-from-the-2000s2010s" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@hotpinkvintage · Tumblr</span></div></article>
+<article id="BP78" data-mag="Tiger Beat" data-kind="Cover" data-people="Justin Bieber @hotpinkvintage · Tumblr "><div class="line"><b>Tiger Beat</b><span>Mar 2010</span><i>Cover</i></div><div class="research"><a href="https://64.media.tumblr.com/68d1a1b7860b7b26c0a2cc4c9b2ed4c4/20dab0c0ffe85b18-19/s1280x1920/ee9e5658ac74d5e9a293f1def7829acb9b449b2f.jpg"><img referrerpolicy="no-referrer" loading="lazy" alt="Justin Bieber" src="https://64.media.tumblr.com/68d1a1b7860b7b26c0a2cc4c9b2ed4c4/20dab0c0ffe85b18-19/s1280x1920/ee9e5658ac74d5e9a293f1def7829acb9b449b2f.jpg"></a><div><h3>Justin Bieber</h3><p>Would Justin date a fan? The purple cover also features Taylor Lautner and Selena Gomez.</p><p>The cover alone is available here.</p></div></div><div class="foot"><a class="go in-reader" href="https://64.media.tumblr.com/68d1a1b7860b7b26c0a2cc4c9b2ed4c4/20dab0c0ffe85b18-19/s1280x1920/ee9e5658ac74d5e9a293f1def7829acb9b449b2f.jpg">View cover</a><a href="https://www.tumblr.com/hotpinkvintage/821510430647255040/old-magazines-from-the-2000s2010s" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@hotpinkvintage · Tumblr</span></div></article>
+<article id="BP79" data-mag="Tiger Beat" data-kind="Cover" data-people="Zac Efron + Ashley Tisdale @hotpinkvintage · Tumblr "><div class="line"><b>Tiger Beat</b><span>Jun 2006</span><i>Cover</i></div><div class="research"><a href="https://64.media.tumblr.com/6811452dd1ea35b8da1d1ad716bee373/20dab0c0ffe85b18-7b/s1280x1920/d8351b5efeef60610d1bbdc8cf70bbf09086a72a.jpg"><img referrerpolicy="no-referrer" loading="lazy" alt="Zac Efron + Ashley Tisdale" src="https://64.media.tumblr.com/6811452dd1ea35b8da1d1ad716bee373/20dab0c0ffe85b18-7b/s1280x1920/d8351b5efeef60610d1bbdc8cf70bbf09086a72a.jpg"></a><div><h3>Zac Efron + Ashley Tisdale</h3><p>The Zac mini-mag, Ashley’s bedroom and Vanessa’s star secrets.</p><p>The cover alone is available here.</p></div></div><div class="foot"><a class="go in-reader" href="https://64.media.tumblr.com/6811452dd1ea35b8da1d1ad716bee373/20dab0c0ffe85b18-7b/s1280x1920/d8351b5efeef60610d1bbdc8cf70bbf09086a72a.jpg">View cover</a><a href="https://www.tumblr.com/hotpinkvintage/821510430647255040/old-magazines-from-the-2000s2010s" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@hotpinkvintage · Tumblr</span></div></article>
+<article id="BP80" data-mag="M" data-kind="Cover" data-people="Miley Cyrus + Nick Jonas @hotpinkvintage · Tumblr "><div class="line"><b>M</b><span>Apr 2008</span><i>Cover</i></div><div class="research"><a href="https://64.media.tumblr.com/4f325030359e5e9f762bb02b7d7b778d/20dab0c0ffe85b18-cf/s1280x1920/0518452f98d1f478186a8758f2012eb329b4b511.jpg"><img referrerpolicy="no-referrer" loading="lazy" alt="Miley Cyrus + Nick Jonas" src="https://64.media.tumblr.com/4f325030359e5e9f762bb02b7d7b778d/20dab0c0ffe85b18-cf/s1280x1920/0518452f98d1f478186a8758f2012eb329b4b511.jpg"></a><div><h3>Miley Cyrus + Nick Jonas</h3><p>Crush Confessions, the spring break quiz and a Jonas Brothers concert giveaway.</p><p>The cover alone is available here.</p></div></div><div class="foot"><a class="go in-reader" href="https://64.media.tumblr.com/4f325030359e5e9f762bb02b7d7b778d/20dab0c0ffe85b18-cf/s1280x1920/0518452f98d1f478186a8758f2012eb329b4b511.jpg">View cover</a><a href="https://www.tumblr.com/hotpinkvintage/821510430647255040/old-magazines-from-the-2000s2010s" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@hotpinkvintage · Tumblr</span></div></article>
+<article id="BP81" data-mag="Teen Dream" data-kind="Cover" data-people="One Direction @hotpinkvintage · Tumblr 1D"><div class="line"><b>Teen Dream</b><span>Sep 2012</span><i>Cover</i></div><div class="research"><a href="https://64.media.tumblr.com/91217e076140335c76c94ce4954913dc/20dab0c0ffe85b18-47/s1280x1920/bf6e509cfd7ebb12f4d6c0632fcdc1f17492a6de.jpg"><img referrerpolicy="no-referrer" loading="lazy" alt="One Direction" src="https://64.media.tumblr.com/91217e076140335c76c94ce4954913dc/20dab0c0ffe85b18-47/s1280x1920/bf6e509cfd7ebb12f4d6c0632fcdc1f17492a6de.jpg"></a><div><h3>One Direction</h3><p>Word Up! issue 33, with a One Direction exclusive and a Justin Bieber pullout.</p><p>The cover alone is available here.</p></div></div><div class="foot"><a class="go in-reader" href="https://64.media.tumblr.com/91217e076140335c76c94ce4954913dc/20dab0c0ffe85b18-47/s1280x1920/bf6e509cfd7ebb12f4d6c0632fcdc1f17492a6de.jpg">View cover</a><a href="https://www.tumblr.com/hotpinkvintage/821510430647255040/old-magazines-from-the-2000s2010s" target="_blank" rel="noreferrer noopener" class="go">Original source</a><span>@hotpinkvintage · Tumblr</span></div></article><article id="BP01" data-mag="Tiger Beat" data-kind="Scan set" data-people="Justin Bieber, Selena Gomez, Demi Lovato, Miley Cyrus, Taylor Swift, Sterling Knight, Katy Perry" >
+  <div class="line"><b>Tiger Beat</b><span>November 2010</span><i>Scan set</i></div>
+  <h3>What’s your hot fall trend?</h3>
+  <p>Start with the editor’s letter on p. 5. It lists the quizzes, gossip and six giant posters. The 94 files run out of order, and I couldn’t identify a front cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_135541%20%282%29.jpg" class="">Editor’s letter &amp; contents • p. 5<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141608%20%287%29.jpg" class="">Hot fall trend quiz • p. 29<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150031%20%283%29.jpg" class="">Fall TV boyfriend quiz • p. 83<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151335%20%282%29.jpg" class="">Cafeteria quiz • p. 93<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151723%20%288%29.jpg" class="">Star Map horoscopes • p. 99<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_145000%20%282%29.jpg" class="">Selena Gomez pinup<span aria-hidden="true">↗</span></a></div><details class="other"><summary>Explore 88 more JPEGs</summary><p>Of all 94 images, 25 were opened at full resolution. The other descriptions come from archive thumbnails. File order differs from print order.</p><div class="more"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_135329.jpg" class="">Seeing Stars • hugs<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_141316.jpg" class="">Three-way fashion • p. 26<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_142901%20%286%29.jpg" class="">Halloween maze &amp; quiz<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145237%20%283%29.jpg" class="">Bullying feature • left, p. 74<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145318%20%284%29.jpg" class="">Bullying feature • right, p. 75<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150420%20%288%29.jpg" class="">Fall nail color quiz<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151834%20%2810%29.jpg" class="">Tiger Beat Mobile ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_152449%20%282%29.jpg" class="">Six giant posters preview<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_140340%20%282%29.jpg" class="">Justin Bieber pinup • plaid shirt<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_152200%20%2812%29.jpg" class="">Miley Cyrus pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_152416.jpg" class="">Demi Lovato pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_140145.jpg" class="">Justin Bieber pinup • headphones<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_135408.jpg" class="">Katy Perry &amp; the sneaker giveaway<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140502%20%286%29.jpg" class="">Your guide to Justin’s look<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_140034.jpg" class="">Seeing Stars • Lady Gaga<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_140424%20%283%29.jpg" class="">Green type pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_141442%20%282%29.jpg" class="">Fashion face-off<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_143057.jpg" class="">Nathan Kress pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_143225%20%282%29.jpg" class="">Blue jacket pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_144056.jpg" class="">Sideways poster section<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_144410%20%282%29.jpg" class="">Sunglasses photo<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_144923.jpg" class="">Sideways photo • two stars<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_145117%20%283%29.jpg" class="">How I got my name<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_145914.jpg" class="">Celebrity name stories<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_150114%20%282%29.jpg" class="">Victorious cast<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/2025-08-31_151920.jpg" class="">Spotted!<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_135622%20%283%29.jpg" class="">Gossip • beach photos<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_135701%20%284%29.jpg" class="">Gossip • cast photos<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_135924.jpg" class="">On-set snapshots<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_135959%20%282%29.jpg" class="">Sing It ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140106%20%283%29.jpg" class="">Gossip • candid shots<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140220%20%284%29.jpg" class="">Why I haven’t found love<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140300%20%285%29.jpg" class="">Get personal with Justin<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140546%20%287%29.jpg" class="">Cheerleader quiz • p. 18<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140629%20%288%29.jpg" class="">Acne care ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140858.jpg" class="">Hot gossip<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_140934%20%282%29.jpg" class="">Gossip • film stills<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141017%20%283%29.jpg" class="">Pink and blue feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141059%20%284%29.jpg" class="">Subscription form<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141142%20%285%29.jpg" class="">Sweater coats<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141359%20%286%29.jpg" class="">Steal her style • p. 27<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141703%20%288%29.jpg" class="">Taylor Lautner feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_141757%20%289%29.jpg" class="">Gossip • green page<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_142606.jpg" class="">Sideways game • left<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_142636%20%282%29.jpg" class="">Sideways game • right<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_142711%20%283%29.jpg" class="">Did it happen?<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_142747%20%284%29.jpg" class="">Candid snapshots<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_142829%20%285%29.jpg" class="">Halloween costume game<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_143136%20%287%29.jpg" class="">Allstar Weekend poster<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_143533.jpg" class="">Big Time Rush poster section<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_143720%20%282%29.jpg" class="">Blue shirt poster section<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145031.jpg" class="">Life after Wizards<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145157%20%282%29.jpg" class="">Cast photo feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145357%20%285%29.jpg" class="">I was so scared<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145520%20%286%29.jpg" class="">Rob’s shocking secret<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145602%20%287%29.jpg" class="">Taylor Swift feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145838.jpg" class="">Guess who • costumes<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_145955%20%282%29.jpg" class="">Breakup story<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150149%20%284%29.jpg" class="">Tattletales<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150229%20%285%29.jpg" class="">Demi Lovato • feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150303%20%286%29.jpg" class="">Subscription offer<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150343%20%287%29.jpg" class="">Demi Lovato • interview<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150501%20%289%29.jpg" class="">Beauty finds<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_150541%20%2810%29.jpg" class="">Illustrated page<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151304.jpg" class="">Star DIY • p. 92<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151419%20%283%29.jpg" class="">Pinkie swear • p. 94<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151451%20%284%29.jpg" class="">TigerBeat.com promotion<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151528%20%285%29.jpg" class="">For your eyes only<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151603%20%286%29.jpg" class="">Reader photos<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151644%20%287%29.jpg" class="">Love horoscopes • p. 98<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_151801%20%289%29.jpg" class="">Survey &amp; order form<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Document_2025-08-31_152038%20%2811%29.jpg" class="">Music snapshot<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_141227.jpg" class="">Street style photos<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_142939.jpg" class="">Zac Efron pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_143013%20%282%29.jpg" class="">Avan Jogia pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_143310%20%283%29.jpg" class="">Striped shirt poster section<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_143606.jpg" class="">Selena poster section • lettering<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_143649%20%282%29.jpg" class="">Selena poster section • signature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_143836%20%283%29.jpg" class="">Justin poster section • left<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_143920%20%284%29.jpg" class="">Justin poster section • right<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_144011%20%285%29.jpg" class="">Poster fragment • signature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_144141%20%286%29.jpg" class="">Poster fragment • green door<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_144226%20%287%29.jpg" class="">Poster fragment • jeans<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_144311%20%288%29.jpg" class="">Poster fragment • stripes<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_144849.jpg" class="">Striped shirt pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_145436%20%282%29.jpg" class="">Victoria Justice pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_151956.jpg" class="">Candid street photos<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/document-2025-08-31-135701-4/Photo_2025-08-31_152118%20%282%29.jpg" class="">Avatar promo &amp; reader question<span aria-hidden="true">↗</span></a></div></details>
+  <div class="foot"><a class="go in-reader" href="./?issue=tiger-beat">Read selected pages</a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/document-2025-08-31-135701-4" class="go">Open archive<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>94 image files, including partial posters. Printed contents reach p. 104. Incomplete. · JPEG · 2544 × 3504 sampled</p>
+  <p>Checked all thumbnails against the file list and opened selected originals. Some edges are skewed. Public archive reader. Access may vary.</p>
+  <p>© 2010 Laufer Media. Page 5 states that reproduction requires written permission.</p></details></div></article>
+<article id="BP02" data-mag="Tiger Beat" data-kind="Issue scan" data-people="Jonas Brothers" >
+  <div class="line"><b>Tiger Beat</b><span>2008 • month uncertain</span><i>Issue scan</i></div>
+  <h3>The Jonas Brothers, then &amp; now</h3>
+  <p>The upload opens on a Jonas Brothers photo timeline. The editor’s page, movie coverage and back-issue offers survive. The front cover is missing.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/tiger-beat-2008-magazine/page/n0/mode/1up" class="">Jonas Brothers timeline<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/tiger-beat-2008-magazine/page/n2/mode/1up" class="">Editor’s letter<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/tiger-beat-2008-magazine/page/n4/mode/1up" class="">On the 3D movie set<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/tiger-beat-2008-magazine/page/n80/mode/1up" class="">Back issues<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/tiger-beat-2008-magazine" class="go">Browse 92 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>92 scans. Front cover missing. Year from upload and issue references. · BookReader / PDF / JP2 ZIP / OCR · 1598 × 2067 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP03" data-mag="Seventeen" data-kind="Issue scan" data-people="Chloë Grace Moretz, Miranda Cosgrove, Justin Bieber" hidden>
+  <div class="line"><b>Seventeen</b><span>May 2012</span><i>Issue scan</i></div>
+  <h3>Do you fight dirty?</h3>
+  <p>The Chloë Grace Moretz issue has a branching relationship quiz, a Miranda Cosgrove PSA and a nine-scan Justin Bieber section. The poster runs sideways across two scans.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n0/mode/1up" class="">Chloë cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n7/mode/1up" class="">Contents<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n95/mode/1up" class="">Relationship quiz • p. 96<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n102/mode/1up" class="">Miranda’s tanning PSA<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n104/mode/1up" class="">Believe special • start<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n110/mode/1up" class="">Poster • first half<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n111/mode/1up" class="">Poster • second half<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05/page/n112/mode/1up" class="">Believe special • end<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a class="go in-reader" href="./?issue=seventeen">Read selected pages</a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-05" class="go">Browse 154 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>154 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 2529 × 3367 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP04" data-mag="Seventeen" data-kind="Issue scan" data-people="Sarah Hyland, One Direction, Selena Gomez, Demi Lovato" hidden>
+  <div class="line"><b>Seventeen</b><span>June / July 2012</span><i>Issue scan</i></div>
+  <h3>The summer calendar</h3>
+  <p>Sarah Hyland on the cover. Follow the dates across the two calendar pages for One Direction, Selena Gomez and Demi Lovato.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-0607/page/n0/mode/1up" class="">Sarah Hyland cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-0607/page/n119/mode/1up" class="">May &amp; June<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-0607/page/n120/mode/1up" class="">July &amp; August<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2012-0607" class="go">Browse 164 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>164 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 1314 × 1752 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP05" data-mag="Seventeen" data-kind="Issue scan" data-people="Miranda Cosgrove" hidden>
+  <div class="line"><b>Seventeen</b><span>March 2011</span><i>Issue scan</i></div>
+  <h3>Miranda Cosgrove, in print</h3>
+  <p>A long interview with pull quotes and a portrait. The link goes straight to the interview.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2011-03/page/n140/mode/1up" class="">Miranda interview<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2011-03" class="go">Browse 179 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>179 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 2629 × 3507 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP06" data-mag="Seventeen" data-kind="Issue scan" data-people="Selena Gomez, Taylor Lautner" hidden>
+  <div class="line"><b>Seventeen</b><span>October 2011</span><i>Issue scan</i></div>
+  <h3>Dream Out Loud</h3>
+  <p>Look for Selena’s fashion promotion among the offers in the Taylor Lautner issue.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2011-10/page/n72/mode/1up" class="">Promotions page<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/SeventeenMagazine2011-10" class="go">Browse 161 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>161 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 1273 × 1754 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP07" data-mag="J-14" data-kind="Issue scan" data-people="50 Cent, Lindsay Lohan, Chad Michael Murray, OutKast, Yellowcard" hidden>
+  <div class="line"><b>J-14</b><span>January 2006</span><i>Issue scan</i></div>
+  <h3>The New Year’s Eve style quiz</h3>
+  <p>The chart flows across two pages. Start at the upper left, follow the answers, then check both halves for the results. This issue also has giveaways and a text-message promo.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n0/mode/1up" class="">Juiciest scandals cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n5/mode/1up" class="">Contents &amp; giveaways<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n20/mode/1up" class="">Guy confessions<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n91/mode/1up" class="">Music news<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n92/mode/1up" class="">Text-message ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n101/mode/1up" class="">Quiz • left<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006/page/n102/mode/1up" class="">Quiz • right<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a class="go in-reader" href="./?issue=j14">Read selected pages</a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/j-14-jan-2006" class="go">Browse 112 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>112 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 4721 × 6286 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP08" data-mag="Teen People" data-kind="Issue scan" data-people="Orlando Bloom, Kirsten Dunst, Alicia Keys" hidden>
+  <div class="line"><b>Teen People</b><span>November 2005</span><i>Issue scan</i></div>
+  <h3>The quiz issue</h3>
+  <p>Orlando Bloom and Kirsten Dunst share the cover. Inside are couples questions, a style quiz, a Snapple ad and a personality section.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005/page/n0/mode/1up" class="">Cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005/page/n71/mode/1up" class="">Couples quiz<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005/page/n87/mode/1up" class="">Style quiz<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005/page/n88/mode/1up" class="">Snapple ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005/page/n126/mode/1up" class="">The real you revealed<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005/page/n127/mode/1up" class="">Who’s your TV twin?<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/teen-people-magazine-november-2005" class="go">Browse 148 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>148 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 1522 × 2082 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP09" data-mag="CosmoGIRL!" data-kind="Issue scan" data-people="Jonas Brothers, Ashlee Simpson" hidden>
+  <div class="line"><b>CosmoGIRL!</b><span>December 2007 / January 2008</span><i>Issue scan</i></div>
+  <h3>The Jonas Brothers &amp; your horoscope</h3>
+  <p>The first scan is a Marc Jacobs fragrance ad. The contents page confirms the double issue. The Jonas Brothers appear in a feature called The Advocates.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/cosmogirl-dec-2007/page/n0/mode/1up" class="">Daisy ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/cosmogirl-dec-2007/page/n9/mode/1up" class="">Contents<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/cosmogirl-dec-2007/page/n121/mode/1up" class="">The Advocates<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/cosmogirl-dec-2007/page/n163/mode/1up" class="">Horoscopes<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/cosmogirl-dec-2007" class="go">Browse 170 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>170 scans. Starts on an ad. No outer front cover identified. · BookReader / PDF / JP2 ZIP / OCR · 2286 × 3049 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP10" data-mag="YM" data-kind="Issue scan" data-people="Usher" hidden>
+  <div class="line"><b>YM</b><span>December 2004</span><i>Issue scan</i></div>
+  <h3>Usher &amp; the Nokia 3220</h3>
+  <p>An Usher cover, a mental health feature and a very 2004 phone ad on the back. The archive date is December 2004.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/ym-dec-2004/page/n0/mode/1up" class="">Usher cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/ym-dec-2004/page/n103/mode/1up" class="">Mental health feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/ym-dec-2004/page/n119/mode/1up" class="">Nokia ad<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/ym-dec-2004" class="go">Browse 120 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>120 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 4716 × 6320 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP11" data-mag="Teen Vogue" data-kind="Issue scan" data-people="Binx Walton, Gigi Hadid" hidden>
+  <div class="line"><b>Teen Vogue</b><span>March 2015</span><i>Issue scan</i></div>
+  <h3>The spring fashion issue</h3>
+  <p>Binx Walton and Gigi Hadid share the cover. This later issue includes the Petal to the Metal fashion story.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/Teen_Vogue_March_2015_USA/page/n0/mode/1up" class="">Spring cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/Teen_Vogue_March_2015_USA/page/n120/mode/1up" class="">Petal to the Metal<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/Teen_Vogue_March_2015_USA" class="go">Browse 148 scans<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>148 scans. Issue-length scan. Completeness unverified. · BookReader / PDF / JP2 ZIP / OCR · 2704 × 3653 first scan</p>
+  <p>Selected pages visually checked. Zoom for small type. OCR can misread headings. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP12" data-mag="Twist" data-kind="Clipping" data-people="Taylor Swift" hidden>
+  <div class="line"><b>Twist</b><span>June 2014</span><i>Clipping</i></div>
+  <h3>Taylor Swift moves to New York</h3>
+  <p>A single page on the move from country roots to city life. The date comes from the archive listing.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/download/taylornyc2014/20251228151747_004.jpg" class="">Read the page<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://archive.org/details/taylornyc2014" class="go">View record<span aria-hidden="true">↗</span></a><span>Internet Archive</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Single clipping · JPEG · 2356 × 3112</p>
+  <p>Original JPEG checked. Readable at full size. Public archive reader. Access may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP13" data-mag="Teen Vogue" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Teen Vogue</b><span>September 2012</span><i>Fan scans</i></div>
+  <h3>The fall fashion issue</h3>
+  <p>The cover leads into the Selena Gomez feature, a black-and-white portrait and pages with the original text columns.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=541&amp;pid=20193#top_display_media" class="">First image<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=541&amp;pid=20197#top_display_media" class="">Inside the story<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=541" class="go">Browse 8 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>8 files. Partial set. · Gallery / JPEG · 1200 × 1647 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP14" data-mag="Teen Vogue" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Teen Vogue</b><span>December 2013 / January 2014</span><i>Fan scans</i></div>
+  <h3>Pretty party styles</h3>
+  <p>The holiday cover, a feature with text, and fashion photography. The gallery files this Dec/Jan issue under 2013.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=1527&amp;pid=64563#top_display_media" class="">First image<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=1527&amp;pid=65994#top_display_media" class="">Feature page<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=1527" class="go">Browse 11 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>11 files. Partial set. · Gallery / JPEG · 2199 × 3000 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP15" data-mag="Seventeen" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Seventeen</b><span>March 2014</span><i>Fan scans</i></div>
+  <h3>Girl Power</h3>
+  <p>Three variants of the Selena cover, portraits in slogan tees and part of the feature.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=1638&amp;pid=69788#top_display_media" class="">First image<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=1638&amp;pid=69793#top_display_media" class="">Inside page<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=1638" class="go">Browse 10 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>10 files. Partial set. · Gallery / JPEG · 1280 × 1734 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP16" data-mag="Seventeen" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Seventeen</b><span>2013 • issue unknown</span><i>Fan scans</i></div>
+  <h3>Dream Out Loud</h3>
+  <p>Two halves of a Kmart fashion ad. The year comes from the gallery.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=262&amp;pid=8002#top_display_media" class="">First image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=262" class="go">Browse 2 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>2 files. Partial set. · Gallery / JPEG · 753 × 1003 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP17" data-mag="Twist" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Twist</b><span>2012 • No. 3 · German</span><i>Fan scans</i></div>
+  <h3>Selena cover &amp; poster guide</h3>
+  <p>German-language edition. The scans include a poster checklist and reader advice. The number is the gallery’s issue label.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=543&amp;pid=20246#top_display_media" class="">First image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=543" class="go">Browse 7 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>7 files. Partial set. · Gallery / JPEG · 1200 × 1600 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP18" data-mag="Twist" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Twist</b><span>2012 • No. 9 · German</span><i>Fan scans</i></div>
+  <h3>Reader letters &amp; a pinup</h3>
+  <p>German-language edition with a cover, a gift promotion, reader letters and a full-length Selena pinup.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=544&amp;pid=20173#top_display_media" class="">First image<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=544&amp;pid=20175#top_display_media" class="">Reader letters<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=544" class="go">Browse 6 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>6 files. Partial set. · Gallery / JPEG · 1200 × 1604 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP19" data-mag="Twist" data-kind="Fan scans" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Twist</b><span>2012 • No. 11 · German</span><i>Fan scans</i></div>
+  <h3>A puzzle and two quizzes</h3>
+  <p>German-language edition. Look for the friendship spread and a quiz with three colored answer columns.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=545&amp;pid=20122#top_display_media" class="">First image<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/displayimage.php?album=545&amp;pid=20125#top_display_media" class="">Quiz page<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://selenapictures.org/thumbnails.php?album=545" class="go">Browse 7 images<span aria-hidden="true">↗</span></a><span>Selena Gomez Pictures</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>7 files. Partial set. · Gallery / JPEG · 1200 × 1606 first image</p>
+  <p>Thumbnails and full-size lead checked. Other image sizes vary. Public gallery at check</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP20" data-mag="J-14" data-kind="Clipping" data-people="One Direction, Harry Styles, Selena Gomez, Ariana Grande, Ross Lynch, Justin Bieber, Taylor Swift" hidden>
+  <div class="line"><b>J-14</b><span>October / November 2013</span><i>Clipping</i></div>
+  <h3>Kissed or dissed?</h3>
+  <p>The printed date is above the barcode. Spot One Direction Halloween masks, Selena, Harry, Ariana and Ross Lynch on the same cover. The post includes a short clipping.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/ea3a5438dbe57377ebfbb7ac025ec64f/c668c5dba582209d-93/s1280x1920/151d9136bb723a60cd974ad8938c9fed31e2a15f.pnj" class="">Cover<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/3176376aac03745cb411279d50901d7b/c668c5dba582209d-9a/s1280x1920/2300be8e17200f8bb89fe6e05cde0ff4e58d07dd.pnj" class="">Harry &amp; Taylor excerpt<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/foxes-that-run/773053821128704000/j-14-november-2013-no-one-will-ever-be-perfect" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @foxes-that-run</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 2 linked images. · Photo post / JPEG · 798 × 1036 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP21" data-mag="J-14" data-kind="Clipping" data-people="Paramore, Lady Gaga" hidden>
+  <div class="line"><b>J-14</b><span>Around July 2009</span><i>Clipping</i></div>
+  <h3>Posters from a reader’s copy</h3>
+  <p>Two close-up photos from a personal collection. The date is the collector’s estimate.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/eb29cc3ea58d1e1c8289b4f672f66c17/2768a01cb1c38dc6-69/s1280x1920/b2bcac1b72b56dbea11fc71cba450518803621a8.jpg" class="">Paramore<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/7eb3a47f7d351430e209c5aa12c37932/2768a01cb1c38dc6-50/s1280x1920/49660dea0864ce1d46f16f5e7cce944eb127136d.jpg" class="">Lady Gaga<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/crunkcoremutual/643880426974445568/j-14-magazine-details-circa-july-2009" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @crunkcoremutual</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 2 linked images. · Photo post / JPEG · 1242 × 1242 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP22" data-mag="J-14" data-kind="Clipping" data-people="Zac Efron, Miley Cyrus, Jonas Brothers, One Direction" hidden>
+  <div class="line"><b>J-14</b><span>December • mixed years</span><i>Clipping</i></div>
+  <h3>Naughty or nice?</h3>
+  <p>A holiday cover roundup. The 2007 and 2006 editions repeat the same headline with different stars.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/9efaf405216eb6a99bc0aa3c9cde12f0/9f996df38cb41c58-ea/s1280x1920/15c9983664dc5b48c371e12b571a8a49779350b7.jpg" class="">December 2007<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/f3f2d077fcaa145c459aa7e5fb301a28/9f996df38cb41c58-8c/s1280x1920/8db52a84946410659b892d03bb8397eea37af1e3.jpg" class="">December 2006<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/fb829eed81df432aa72b500387c72e5f/9f996df38cb41c58-62/s400x600/9af89bec39664c8e590ae261b3caea9c3da7ce07.jpg" class="">Holiday cover 1<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/d6c7b16e6951e3a02a3db9465a1cdcdc/9f996df38cb41c58-3b/s400x600/b57a224153ce7f0aa0a16bd07e5fc32baab8a509.jpg" class="">Holiday cover 2<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/millennial-nostalgia/768666966550626304/j-14-magazine-december-issues" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @millennial-nostalgia</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 4 linked images. · Photo post / JPEG · 800 × 1049 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP23" data-mag="BOP" data-kind="Clipping" data-people="Miranda Cosgrove" hidden>
+  <div class="line"><b>BOP</b><span>Issue date unknown</span><i>Clipping</i></div>
+  <h3>Miranda &amp; BOP’s Buzz</h3>
+  <p>Two separate pages. One is a Miranda Cosgrove pinup and the other pairs a style feature with a giveaway.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/546f0d099d157129024894186dd83e11/527e8701d39f5ecf-56/s1280x1920/382b37c88c2eaf327fa85f7fe22a6c721db5f3d7.jpg" class="">Pinup<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/e587604635758787c2d7eb9080353e2c/527e8701d39f5ecf-f1/s1280x1920/0c524b033e98ff14d624e3879658313d8c2328f9.jpg" class="">BOP’s Buzz<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/blueskiedclear/827067571829424128" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @blueskiedclear</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 2 linked images. · Photo post / JPEG · 1181 × 1600 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP24" data-mag="BOP" data-kind="Clipping" data-people="Selena Gomez" hidden>
+  <div class="line"><b>BOP</b><span>Issue date unknown</span><i>Clipping</i></div>
+  <h3>Selena in purple</h3>
+  <p>The BOP logo is in the lower left of the second image. This post mixes several publications.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/c8cb6b48c6d91fca16a4adccb4bebb9f/f83a3dc4b3f1f49b-19/s1280x1920/f29f2deca0982075b63feabcc56d8801ffc27cbe.jpg" class="">BOP pinup<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/exi-d/648275712201097216" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @exi-d</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 1 linked images. · Photo post / JPEG · 892 × 1200 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP25" data-mag="BOP" data-kind="Clipping" data-people="Miley Cyrus" hidden>
+  <div class="line"><b>BOP</b><span>Issue date unknown</span><i>Clipping</i></div>
+  <h3>Miley in a straw hat</h3>
+  <p>The second pinup in this mixed post carries the BOP logo.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/fb01224721f9862691fd370d8f46d71a/2dd7b85c00713c26-5f/s1280x1920/1dbeeab2bba1bdd88963971088f134e6954d3161.jpg" class="">BOP pinup<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/90s-2000s-barbie/762898393583484928" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @90s-2000s-barbie</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 1 linked images. · Photo post / JPEG · 735 × 992 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP26" data-mag="BOP" data-kind="Clipping" data-people="Britney Spears" hidden>
+  <div class="line"><b>BOP</b><span>December 1999 • per post</span><i>Clipping</i></div>
+  <h3>Britney’s feature &amp; pinup</h3>
+  <p>An earlier example of BOP’s story page and a matching portrait. The contributor supplies the date.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/46cadb804f6cc440eccd17b9a72a8e25/62e89a1b3739a03a-71/s2048x3072/71cfdbb7b47300ac4aff03b242f088ded2b91920.pnj" class="">Feature<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/e21674a6b90447dd077d1939197e245a/62e89a1b3739a03a-63/s2048x3072/7e068b1c3d412d6b33b288711bbeec6f5da42c8b.pnj" class="">Portrait<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/fantastickkay/752367239381008384/from-bop-december-1999" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @fantastickkay</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 2 linked images. · Photo post / JPEG · 2048 × 2766 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP27" data-mag="Twist" data-kind="Clipping" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Twist</b><span>Issue date unknown</span><i>Clipping</i></div>
+  <h3>Selena with a floral border</h3>
+  <p>The Twist logo is on the first image. The same post includes other publications.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/4129e8af7c57751fc6e36b74f1cc1f24/f83a3dc4b3f1f49b-87/s1280x1920/fad4e5bb691cd256a1edb944bad264d9aa2bc547.jpg" class="">Twist pinup<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/exi-d/648275712201097216" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @exi-d</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 1 linked images. · Photo post / JPEG · 899 × 1200 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP28" data-mag="Twist" data-kind="Clipping" data-people="Miley Cyrus" hidden>
+  <div class="line"><b>Twist</b><span>Issue date unknown</span><i>Clipping</i></div>
+  <h3>Miley in blue</h3>
+  <p>The first image has a Twist logo. The second is a different title.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/5ecdae4d4261f71153223f8f3b531228/2dd7b85c00713c26-58/s1280x1920/5b065674eff1acfbb19c336a32323dff30d0cab2.jpg" class="">Twist pinup<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/90s-2000s-barbie/762898393583484928" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @90s-2000s-barbie</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 1 linked images. · Photo post / JPEG · 1186 × 1600 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP29" data-mag="Tiger Beat" data-kind="Clipping" data-people="Selena Gomez" >
+  <div class="line"><b>Tiger Beat</b><span>Issue date unknown</span><i>Clipping</i></div>
+  <h3>Two pink Selena pinups</h3>
+  <p>Look for the Tiger Beat logo on images seven and eight. These are separate from the November 2010 upload.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/73d883f53b58371b649e61f482f4f722/f83a3dc4b3f1f49b-81/s1280x1920/d6c9443a574c9d87bd8c1359267542a2f66b36e5.jpg" class="">Pink stripes<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://64.media.tumblr.com/5cbf3a82e18e6e0dc56bef66eaf45352/f83a3dc4b3f1f49b-90/s1280x1920/a09c56b0d46c5de44d303544082f67fef616f59b.jpg" class="">Pink stars<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.tumblr.com/exi-d/648275712201097216" class="go">Original post<span aria-hidden="true">↗</span></a><span>Tumblr · @exi-d</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Partial material. 2 linked images. · Photo post / JPEG · 925 × 1200 first image</p>
+  <p>Photos visually checked. Some fine print is small. Public at check. Tumblr may prompt for sign-in. Media URLs can change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP30" data-mag="J-14" data-kind="Collector photos" data-people="Miley Cyrus, Vanessa Hudgens, Zac Efron, Pete Wentz, Gerard Way" hidden>
+  <div class="line"><b>J-14</b><span>September 2007</span><i>Collector photos</i></div>
+  <h3>Back-to-school style</h3>
+  <p>A cover crowded with stars, a school-style flowchart, a High School Musical ad and a whole spread of haircut ideas.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_1c271ff7-c4dd-48ec-919d-4e76109aa7d1.heic?v=1685183105&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_2849f847-b9ff-4ccd-a4b9-f58ad99a279a.heic?v=1685183105&amp;width=480" class="">School style<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_4574ae25-4289-4fab-a637-ce906354e2af.heic?v=1685183105&amp;width=480" class="">High School Musical ad<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_a731930f-a8ba-44ac-a0bb-7dc496cd1610.heic?v=1685183105&amp;width=480" class="">Hair ideas<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/j-14-september-2007" class="go">View 7 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>7 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP31" data-mag="Teen People" data-kind="Collector photos" data-people="Natalie Portman, Hayden Christensen, JoJo, Ashanti, Lindsay Lohan" hidden>
+  <div class="line"><b>Teen People</b><span>June / July 2005</span><i>Collector photos</i></div>
+  <h3>The 25 hottest stars under 25</h3>
+  <p>A double portrait on the cover, feature pages, a horoscope and beauty advertising.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_6e42e54a-74c2-4307-afdb-acc93254d75d.heic?v=1685185821&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_7b9aab1c-3a27-4345-b43e-770b9d1861da.heic?v=1685185821&amp;width=480" class="">25 under 25<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/teen-people-june-july-2005" class="go">View 7 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>7 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP32" data-mag="Teen People" data-kind="Collector photos" data-people="Jennifer Love Hewitt, Freddie Prinze Jr." hidden>
+  <div class="line"><b>Teen People</b><span>February 1998</span><i>Collector photos</i></div>
+  <h3>The launch issue</h3>
+  <p>The first issue according to the seller. An early reference for the magazine’s typography and photo treatment.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_9a40aed7-ba85-45cb-85aa-4d833f08e6ba.heic?v=1685185580&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/teen-people-february-1998" class="go">View 7 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>7 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP33" data-mag="YM" data-kind="Collector photos" data-people="Lindsay Lohan, Coldplay, Orlando Bloom" hidden>
+  <div class="line"><b>YM</b><span>August 2004</span><i>Collector photos</i></div>
+  <h3>Room for fun</h3>
+  <p>The Lindsay Lohan issue includes the kind of bedroom decor and shopping pages that could inspire the personal wall.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_915d9fe2-09e1-4d39-bdae-08661d66af34.heic?v=1685182411&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_ab4ffd97-3c4a-4232-a932-ce4a39d8b6c5.heic?v=1685182413&amp;width=480" class="">Room decor<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/ym-august-2004" class="go">View 7 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>7 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP34" data-mag="YM" data-kind="Collector photos" data-people="Hilary Duff, Amanda Bynes" hidden>
+  <div class="line"><b>YM</b><span>October &amp; November 2003</span><i>Collector photos</i></div>
+  <h3>Two reader-worn copies</h3>
+  <p>The listing describes missing pages and cutouts. Both covers and some surviving spreads are photographed.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_8160fbf3-c1a5-43e4-bdba-c47b0d02592f.heic?v=1685186829&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/ym-october-and-november-2003-2-issue-bundle" class="go">View 15 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>15 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP35" data-mag="Teen Vogue" data-kind="Collector photos" data-people="Rachel Bilson, Michelle Trachtenberg, Emily VanCamp" hidden>
+  <div class="line"><b>Teen Vogue</b><span>April 2005</span><i>Collector photos</i></div>
+  <h3>Rachel Bilson &amp; room decor</h3>
+  <p>Browse the fashion shoot, an ad and a room-decor spread with the original arranging and shopping tips.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/products/image_cac1703a-0880-4208-a99e-25c9c808fe38.heic?v=1681894266&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/products/image_e955cfe5-ed1b-49ac-9c51-3626e17e3973.heic?v=1681894266&amp;width=480" class="">Room service<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/teen-vogue-april-2005" class="go">View 6 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>6 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP36" data-mag="Seventeen" data-kind="Collector photos" data-people="Alicia Silverstone, Jared Leto" hidden>
+  <div class="line"><b>Seventeen</b><span>July 1995</span><i>Collector photos</i></div>
+  <h3>Alicia Silverstone cover</h3>
+  <p>An earlier example with the contents page and a summer fashion spread.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0616/0062/8921/files/image_cecde4cf-d211-4fd3-9799-314197c1cf7b.heic?v=1685184786&amp;width=1280" class="">Cover photo<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.y2kmagazines.com/products/seventeen-july-1995" class="go">View 8 photos<span aria-hidden="true">↗</span></a><span>Y2K Magazines</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>8 listing photos. Partial views only. · Gallery / JPEG previews · 1280 × 1280 preview</p>
+  <p>Photographed paper. Fine print is small, and some pages curve at the spine. Listing and photos public. Physical copy sold out at check.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP37" data-mag="Teen Vogue" data-kind="Cover" data-people="Selena Gomez" hidden>
+  <div class="line"><b>Teen Vogue</b><span>June / July 2009</span><i>Cover</i></div>
+  <h3>Selena Gomez <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0609-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2009-06-09-selena-gomez" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP38" data-mag="Teen Vogue" data-kind="Cover" data-people="Justin Bieber" hidden>
+  <div class="line"><b>Teen Vogue</b><span>October 2010</span><i>Cover</i></div>
+  <h3>Justin Bieber <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue1010-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2010-10-10-justin-bieber" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP39" data-mag="Teen Vogue" data-kind="Cover" data-people="Victoria Justice" hidden>
+  <div class="line"><b>Teen Vogue</b><span>September 2010</span><i>Cover</i></div>
+  <h3>Victoria Justice <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0910-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2010-09-10-victoria-justice" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP40" data-mag="Teen Vogue" data-kind="Cover" data-people="Lucy Hale" hidden>
+  <div class="line"><b>Teen Vogue</b><span>February 2011</span><i>Cover</i></div>
+  <h3>Lucy Hale <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0211-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2011-02-11-lucy-hale" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP41" data-mag="Teen Vogue" data-kind="Cover" data-people="Shay Mitchell" hidden>
+  <div class="line"><b>Teen Vogue</b><span>April 2013</span><i>Cover</i></div>
+  <h3>Shay Mitchell <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0413-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2013-04-13-shay-mitchell" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP42" data-mag="Teen Vogue" data-kind="Cover" data-people="Justin Bieber" hidden>
+  <div class="line"><b>Teen Vogue</b><span>May 2013</span><i>Cover</i></div>
+  <h3>Justin Bieber <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0513-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2013-05-13-justin-bieber" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP43" data-mag="Teen Vogue" data-kind="Cover" data-people="Hailee Steinfeld" hidden>
+  <div class="line"><b>Teen Vogue</b><span>October 2013</span><i>Cover</i></div>
+  <h3>Hailee Steinfeld <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue1013-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2013-10-13-hailee-steinfeld" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP44" data-mag="Teen Vogue" data-kind="Cover" data-people="Leighton Meester" hidden>
+  <div class="line"><b>Teen Vogue</b><span>February 2009</span><i>Cover</i></div>
+  <h3>Leighton Meester <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0209-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2009-02-09-leighton-meester" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP45" data-mag="Teen Vogue" data-kind="Cover" data-people="Taylor Momsen" hidden>
+  <div class="line"><b>Teen Vogue</b><span>September 2009</span><i>Cover</i></div>
+  <h3>Taylor Momsen <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0909-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2009-09-09-taylor-momsen" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP46" data-mag="Teen Vogue" data-kind="Cover" data-people="Mia Wasikowska" hidden>
+  <div class="line"><b>Teen Vogue</b><span>March 2010</span><i>Cover</i></div>
+  <h3>Mia Wasikowska <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/image/cache/catalog/teenvogue0310-800x1051.jpg" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines/teen-vogue-magazine-2010-03-10-mia-wasikowska" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Collectors</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 800 × 1051</p>
+  <p>Cover headlines visible. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP47" data-mag="Teen Vogue" data-kind="Cover" data-people="Harry Styles • One Direction" hidden>
+  <div class="line"><b>Teen Vogue</b><span>December / January • listed as 2013</span><i>Cover</i></div>
+  <h3>Harry Styles • One Direction <em>cover</em></h3>
+  <p>One of the individual covers. The seller lists 2013, and the cover reads Dec/Jan. See the publisher’s November 2012 gallery for context.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0032/8047/0105/files/TEENVOGUE1copy3.jpg?v=1757173125" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://magazinecanteen.com/products/teen-vogue-magazine-harry-styles-one-direction" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Canteen</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 798 × 1088</p>
+  <p>Cover headlines visible. Shop watermark present. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP48" data-mag="Teen Vogue" data-kind="Cover" data-people="Joe Jonas &amp; Demi Lovato" hidden>
+  <div class="line"><b>Teen Vogue</b><span>August • year unverified</span><i>Cover</i></div>
+  <h3>Joe Jonas &amp; Demi Lovato <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0032/8047/0105/files/TEENVOGUE9copy.jpg?v=1757173117" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://magazinecanteen.com/products/teen-vogue-magazine-joe-jonas-demi-lovato" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Canteen</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 808 × 1093</p>
+  <p>Cover headlines visible. Shop watermark present. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP49" data-mag="Teen Vogue" data-kind="Cover" data-people="Taylor Swift" hidden>
+  <div class="line"><b>Teen Vogue</b><span>March 2009</span><i>Cover</i></div>
+  <h3>Taylor Swift <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0032/8047/0105/files/TEENVOGUE4copy2.jpg?v=1757173420" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://magazinecanteen.com/products/teen-vogue-magazine-taylor-swift-1" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Canteen</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 815 × 1088</p>
+  <p>Cover headlines visible. Shop watermark present. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP50" data-mag="J-14" data-kind="Cover" data-people="My Chemical Romance" hidden>
+  <div class="line"><b>J-14</b><span>April 2006</span><i>Cover</i></div>
+  <h3>My Chemical Romance <em>cover</em></h3>
+  <p>Collector’s photo of a print cover.</p>
+  <div class="pick"><a target="_blank" rel="noreferrer noopener" href="https://cdn.shopify.com/s/files/1/0032/8047/0105/files/TEENAGEMUSICMAGAZINE5copy2_09c8749c-ff34-45ac-bdbb-960443115b61.jpg?v=1762966374" class="">Cover image<span aria-hidden="true">↗</span></a></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://magazinecanteen.com/products/j-14-just-for-teens-magazine-my-chemical-romance" class="go">View listing<span aria-hidden="true">↗</span></a><span>Magazine Canteen</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>One cover photo · HTML / JPEG · 562 × 730</p>
+  <p>Cover headlines visible. Shop watermark present. Public listing. Stock may change.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP51" data-mag="Teen Vogue" data-kind="Publisher" data-people="One Direction" hidden>
+  <div class="line"><b>Teen Vogue</b><span>9 November 2012</span><i>Publisher</i></div>
+  <h3>One Direction’s style file</h3>
+  <p>The publisher identifies the group as its Dec/Jan cover stars. The slideshow tracks their style over time.</p>
+  <div class="pick"></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.teenvogue.com/gallery/one-direction" class="go">Open gallery<span aria-hidden="true">↗</span></a><span>Teen Vogue</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Web gallery. Date is the post date. · HTML / web images · Variable</p>
+  <p>Captions and dates checked. Web extras only. Public at check. Metering may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP52" data-mag="Teen Vogue" data-kind="Publisher" data-people="One Direction" hidden>
+  <div class="line"><b>Teen Vogue</b><span>20 August 2013</span><i>Publisher</i></div>
+  <h3>Miami with One Direction</h3>
+  <p>Candid photos from the September cover shoot, including the week of the Best Song Ever video.</p>
+  <div class="pick"></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.teenvogue.com/gallery/one-direction-miami-candid-pictures" class="go">Open gallery<span aria-hidden="true">↗</span></a><span>Teen Vogue</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Web gallery. Date is the post date. · HTML / web images · Variable</p>
+  <p>Captions and dates checked. Web extras only. Public at check. Metering may vary.</p>
+  <p>No reuse license verified</p></details></div></article>
+<article id="BP53" data-mag="Teen Vogue" data-kind="Publisher" data-people="Justin Bieber" hidden>
+  <div class="line"><b>Teen Vogue</b><span>11 April 2010</span><i>Publisher</i></div>
+  <h3>Bieber outtakes</h3>
+  <p>The publisher describes these as bonus photos from the shoot.</p>
+  <div class="pick"></div>
+  <div class="foot"><a target="_blank" rel="noreferrer noopener" href="https://www.teenvogue.com/gallery/justin-bieber" class="go">Open gallery<span aria-hidden="true">↗</span></a><span>Teen Vogue</span>
+  <details class="notes"><summary>Source notes</summary>
+  <p>Web gallery. Date is the post date. · HTML / web images · Variable</p>
+  <p>Captions and dates checked. Web extras only. Public at check. Metering may vary.</p>
+  <p>No reuse license verified</p></details></div></article></div>
+<footer><details><summary>More places to look</summary>
+<ul>
+<li><a target="_blank" rel="noreferrer" href="https://www.y2kmagazines.com/collections/magazines">Y2K Magazines</a> shows photos of physical copies. Sold listings can still have useful interior views.</li>
+<li><a target="_blank" rel="noreferrer" href="https://archive.org/search?query=tiger+pop+magazine&amp;tab=all">Tiger pop magazine</a> is a broad search. The November 2010 issue is indexed as <a target="_blank" rel="noreferrer" href="https://archive.org/details/document-2025-08-31-135701-4">Tiger Beat Magazine November 2010 Issue</a>.</li>
+<li><a target="_blank" rel="noreferrer" href="https://github.com/markmarkoh/magazines/blob/master/magazines.csv">The GitHub spreadsheet</a> has page and ad figures. Its sole match here is Teen Vogue, March 2014, with 168 pages. There are no scans in the CSV.</li>
+<li><a target="_blank" rel="noreferrer" href="https://selenapictures.org/index.php?cat=4">Selena Gomez Pictures</a> organizes magazine scans by year. Check the language and edition on each cover.</li>
+<li><a target="_blank" rel="noreferrer" href="https://magazinecanteen.com/collections/teen-vogue-magazine">Magazine Canteen</a> and <a target="_blank" rel="noreferrer" href="https://www.magazinecollectors.co.uk/womens-magazines/teen-vogue-magazines">Magazine Collectors</a> are good for matching cover variants.</li>
+<li><a target="_blank" rel="noreferrer" href="https://www.seventeen.com/celebrity/music/g772/one-direction-seventeen-magazine-covers/">Seventeen’s announcement</a> describes six One Direction covers. The gallery only showed placeholders during review.</li>
+<li><a target="_blank" rel="noreferrer" href="https://search.library.wisc.edu/catalog/999920112802121">UW–Madison Libraries</a> has a Seventeen catalog record. Specific issue holdings remain unconfirmed.</li>
+</ul></details>
+<p>Checked 12 December 2026. Public viewing and permission to reproduce are separate. This guide links to the hosts. No scan has been cleared here for republication. Stock, access and image links can change.</p>
+</footer>
+</main></div></div>
+<script src="originals.js"></script></body></html>

@@ -1,0 +1,40 @@
+{
+  "name": "girlymags",
+  "description": "a little library of the teen magazines i grew up reading. pull one off the shelf and flip through it 💗",
+  "author": "sinisterace",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sinisterace/girlymags.git"
+  },
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/caveat-brush": "^5.3.1",
+    "@fontsource/damion": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/passion-one": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
