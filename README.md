@@ -37,4 +37,4 @@ use `npm run build` and `npm run preview` to check the production build. `python
 
 ## a quick note on the scans
 
-this repo points to the original image hosts, so you’ll need an internet connection. some pages can load slowly or disappear if a link changes. the scans and photos belong to their respective publishers and creators. please check permissions before reposting anything.
+the live reader fetches scans on demand and caches smaller copies on Vercel. if that fails it tries the original host directly. some pages can load slowly or disappear if a link changes. the scans and photos belong to their respective publishers and creators. please check permissions before reposting anything.

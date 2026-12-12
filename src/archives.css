@@ -203,3 +203,34 @@
 .f9 .story span {
   top: 56%;
 }
+.scan[data-loaded='false'] .photo {
+  opacity: 0;
+}
+.page-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: #883156;
+  font-size: clamp(12px, 4cqw, 17px);
+  font-weight: 700;
+  background: linear-gradient(140deg, #fff8f9, #ffe8f2);
+}
+.page-wait:before {
+  content: '♥';
+  color: #de1161;
+  font-size: clamp(22px, 9cqw, 42px);
+  animation: heartbeat 0.8s alternate infinite ease-in-out;
+}
+@keyframes heartbeat {
+  from {
+    transform: scale(0.72);
+    opacity: 0.42;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

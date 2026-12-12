@@ -1,4 +1,4 @@
-import { memo, useState } from 'react'
+import { memo, useState, useEffect, useRef } from 'react'
 import editions from './catalogue.json'
 import media from './media.json'
 import { Star, T } from './ink'
@@ -24,26 +24,30 @@ export type Edition = {
 export const catalogue: Edition[] = editions
 // Resolve the original hosted image. Page citations live separately in catalogue.json.
 const images: Record<string, string> = media
-const pageUrl = (page: Selection) => images[page.file]
-// Retain decoded neighbors while React moves a page between the fold and the book.
+const pageUrl = (page: Selection, shelf = false) =>
+  import.meta.env.DEV
+    ? images[page.file]
+    : '/api/page?id=' + encodeURIComponent(page.file) + '&view=' + (shelf ? 'cover' : 'read')
 const pool = new Map<string, HTMLImageElement>()
+function remember(src: string, img: HTMLImageElement) {
+  pool.delete(src)
+  pool.set(src, img)
+  if (pool.size > 10) pool.delete(pool.keys().next().value!)
+}
 export function warm(issue: Edition, start: number, count: number) {
-  if (typeof Image === 'undefined') return
   const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   for (const page of issue.pages.slice(start, start + (save ? Math.min(2, count) : count))) {
     const src = pageUrl(page)
-    let img = pool.get(src)
-    if (img) pool.delete(src)
-    else {
-      img = new Image()
-      img.fetchPriority = 'low'
-      img.referrerPolicy = 'no-referrer'
-      img.decoding = 'async'
-      img.src = src
-      img.decode?.().catch(() => pool.delete(src))
-    }
-    pool.set(src, img)
-    if (pool.size > 10) pool.delete(pool.keys().next().value!)
+    if (pool.has(src)) continue
+    const img = new Image()
+    img.fetchPriority = 'low'
+    img.referrerPolicy = 'no-referrer'
+    img.decoding = 'async'
+    img.src = src
+    remember(src, img)
+    img.decode?.().catch(() => {
+      if (pool.get(src) === img) pool.delete(src)
+    })
   }
 }
 
@@ -164,9 +168,35 @@ export const Scan = memo(function Scan({
   lazy?: boolean
 }) {
   const item = issue.pages[index]
-  const src = pageUrl(item)
-  const [fail, failed] = useState(false)
-  const [ready, loaded] = useState(() => Boolean(pool.get(src)?.naturalWidth))
+  const primary = pageUrl(item, shelf)
+  const [attempt, retry] = useState(0)
+  const [ready, loaded] = useState(false)
+  const holder = useRef<HTMLDivElement>(null)
+  const [active, activate] = useState(!lazy)
+  const src = attempt === 1 ? images[item.file] : primary
+  useEffect(() => {
+    if (active || !lazy || !holder.current) return
+    if (!window.IntersectionObserver) {
+      activate(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          activate(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: shelf ? '140px' : '550px' },
+    )
+    observer.observe(holder.current)
+    return () => observer.disconnect()
+  }, [lazy, active, shelf])
+  useEffect(() => {
+    if (ready || (lazy && !active)) return
+    const timer = setTimeout(() => retry((a) => (a + 1) % 3), attempt === 0 ? 14000 : 9000)
+    return () => clearTimeout(timer)
+  }, [attempt, ready, active, lazy])
   const join = issue.joins?.find((x) => x === index || x + 1 === index)
   const half = join !== undefined && join !== issue.poster
   const variant = half
@@ -179,26 +209,39 @@ export const Scan = memo(function Scan({
           ? ' poster-left'
           : ' poster-right'
   return (
-    <div className={'scan' + variant} data-loaded={ready}>
-      {fail ? (
-        <div className="scan-note">{item.title} · Page unavailable</div>
-      ) : (
-        <>
-          <img
-            className="photo"
-            referrerPolicy="no-referrer"
-            src={src}
-            alt={issue.cover + ' · ' + item.title}
-            draggable={false}
-            loading={lazy ? 'lazy' : 'eager'}
-            fetchPriority={lazy ? 'low' : shelf ? 'auto' : 'high'}
-            decoding="async"
-            onLoad={() => loaded(true)}
-            onError={() => failed(true)}
-          />
-          {issue.feature && <Feature index={index} />}
-        </>
+    <div ref={holder} className={'scan' + variant} data-loaded={ready}>
+      {!ready && (
+        <div className="page-wait" role="status">
+          {attempt ? 'Retrying…' : 'Loading…'}
+        </div>
       )}
+      {(active || !lazy) && (
+        <img
+          key={attempt}
+          className="photo"
+          referrerPolicy="no-referrer"
+          src={src}
+          alt={issue.cover + ' · ' + item.title}
+          draggable={false}
+          fetchPriority={lazy ? 'low' : shelf ? 'auto' : 'high'}
+          decoding="async"
+          onLoad={async (e) => {
+            const img = e.currentTarget
+            try {
+              await img.decode()
+              if (!img.isConnected) return
+              if (!shelf) remember(primary, img)
+              loaded(true)
+            } catch {
+              if (img.isConnected && attempt < 2) retry(attempt + 1)
+            }
+          }}
+          onError={() => {
+            if (attempt < 2) retry(attempt + 1)
+          }}
+        />
+      )}
+      {ready && issue.feature && <Feature index={index} />}
     </div>
   )
 })

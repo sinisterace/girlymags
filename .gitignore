@@ -5,3 +5,4 @@ dist/
 public/editions/
 public/original-covers/
 public/photos/
+.vercel
