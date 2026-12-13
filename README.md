@@ -1,4 +1,4 @@
-# girlymags 💗
+# girlymags 
 
 a little library of the teen magazines i grew up reading.
 
